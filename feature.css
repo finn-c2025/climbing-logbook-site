@@ -1,4 +1,4 @@
-/* Light Dot-Matrix + Liquid Glass Feature Pages */
+/* Light Dot-Matrix + Floating Constellations Feature Pages */
 
 :root {
   --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -58,6 +58,8 @@
 
 /* Feature Stage Layout */
 .fp-stage {
+  position: relative;
+  z-index: 2;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -66,8 +68,8 @@
 
 .fp {
   display: grid;
-  grid-template-columns: minmax(280px, 0.92fr) 1.15fr;
-  gap: clamp(32px, 6vw, 88px);
+  grid-template-columns: minmax(290px, 1fr) 1.08fr;
+  gap: clamp(32px, 6vw, 84px);
   align-items: center;
   max-width: 1220px;
   margin: 0 auto;
@@ -75,42 +77,32 @@
   width: 100%;
 }
 
-.fp-phone {
+.fp-float-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
   position: relative;
-  perspective: 1200px;
 }
 
-.fp-phone::before {
-  content: "";
-  position: absolute;
-  inset: -6% -12%;
-  background: radial-gradient(closest-side circle, rgba(60, 197, 174, 0.20), transparent 72%);
-  filter: blur(22px);
-  pointer-events: none;
-  z-index: 0;
+.fp-float-cluster {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.6s var(--apple-ease);
 }
 
-.fp-phone .device {
-  --ph: min(68svh, 640px);
-  transform: rotateY(-6deg) rotateX(2deg);
-  transition: transform 0.7s var(--apple-ease);
-  position: relative;
-  z-index: 1;
+.fp-float-stage:hover .fp-float-cluster {
+  transform: translateY(-2px);
 }
 
-.fp-phone:hover .device {
-  transform: rotateY(-1deg) rotateX(0.5deg);
-}
-
-/* Interactive Canvas Controls Under Device */
+/* Interactive Canvas Controls */
 .fp-controls {
   position: relative;
   z-index: 2;
-  width: min(320px, 92%);
+  width: min(330px, 95%);
   display: grid;
   gap: 10px;
   padding: 12px 16px;
@@ -282,7 +274,6 @@
   gap: 12px;
 }
 
-/* Feature Pill Strip */
 .fp-more {
   max-width: 1220px;
   margin: 0 auto;
@@ -320,6 +311,8 @@
 }
 
 .fp-disc {
+  position: relative;
+  z-index: 2;
   max-width: 1220px;
   margin: 0 auto;
   padding: 0 clamp(20px, 5vw, 48px) 24px;
@@ -328,7 +321,6 @@
   width: 100%;
 }
 
-/* Entrance / Exit Animations */
 @keyframes fpTextIn {
   0% { opacity: 0; transform: translateY(12px); filter: blur(6px); }
   100% { opacity: 1; transform: translateY(0); filter: blur(0); }
@@ -353,17 +345,10 @@
     padding-top: 96px;
     gap: 36px;
   }
-  .fp-phone .device {
-    --ph: min(56svh, 460px);
-    transform: none;
-  }
-  .fp-phone:hover .device {
-    transform: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fp-phone .device {
+  .fp-float-stage:hover .fp-float-cluster {
     transform: none;
   }
   .fp-animate-in,

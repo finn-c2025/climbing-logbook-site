@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="feature.css">
 </head>
 <body data-feature="coach">
+<canvas id="world-canvas" class="world-canvas is-feature-bg" aria-hidden="true"></canvas>
+
 <header class="nav">
   <a class="brand" href="index.html">
     <span class="dot-glyph" aria-hidden="true"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i></span>
@@ -25,25 +27,22 @@
 
 <div class="fp-stage">
   <main class="fp">
-    <div class="fp-phone">
-      <div class="device" role="img" aria-label="Interactive dot-matrix preview of AI Climbing Coach">
-        <div class="bezel">
-          <div class="screen">
-            <div class="island-live" aria-hidden="true">
-              <span class="island-dot"></span>
-              <span class="island-label">AI PLAN</span>
-            </div>
-            <canvas id="feature-canvas" aria-hidden="true"></canvas>
-          </div>
+    <div class="fp-float-stage">
+      <div class="fp-float-cluster">
+        <div class="float-open">
+          <canvas class="w-wave" data-widget="coach-wave"></canvas>
         </div>
-        <i class="btn-hw b1" aria-hidden="true"></i>
-        <i class="btn-hw b2" aria-hidden="true"></i>
-        <i class="btn-hw b3" aria-hidden="true"></i>
-        <i class="btn-hw b4" aria-hidden="true"></i>
+        <div class="float-card">
+          <canvas class="w-plan" data-widget="coach-plan"></canvas>
+        </div>
+        <div class="float-pill is-dark">
+          <span class="live-dot"></span>
+          <span>NEXT FOCUS: FOOTWORK</span>
+        </div>
       </div>
       <div class="fp-controls">
         <div class="fp-scrub-row">
-          <input id="fp-scrub" type="range" min="0" max="100" value="78" aria-label="Scrub animation progress">
+          <input id="fp-scrub" type="range" min="0" max="100" value="80" aria-label="Scrub animation progress">
           <button id="fp-replay" type="button" class="fp-pill-btn">Replay</button>
         </div>
         <div id="fp-variants" class="fp-variant-row"></div>
@@ -86,7 +85,7 @@
   </section>
 </div>
 
-<p class="fp-disc">Interactive dot-matrix preview. Design and metrics adapt to your logged sessions in the iOS 26 app.</p>
+<p class="fp-disc">Interactive dot-matrix elements. Design and metrics adapt to your logged sessions in the iOS 26 app.</p>
 
 <footer class="foot">
   <nav aria-label="Legal and Support">

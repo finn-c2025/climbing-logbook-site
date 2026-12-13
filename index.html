@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Climbing Logbook – Track sessions. Keep the signal.</title>
-<meta name="description" content="Climbing Logbook is a light, dot-matrix bouldering logbook for iPhone (iOS 26+). Log climbs in seconds, track projects, review alpine progression, and train with an AI Coach.">
+<meta name="description" content="Climbing Logbook is a light, dot-matrix bouldering logbook for iPhone (iOS 26+). Move through an outdoor dot-matrix world to explore logging, projects, style radar, and AI coaching.">
 <meta name="theme-color" content="#F7FAFB">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css">
@@ -27,10 +27,9 @@
 </header>
 
 <main>
-<section id="features" class="story" aria-label="Climbing Logbook interactive feature walkthrough">
+<section id="features" class="story" aria-label="Climbing Logbook outdoor dot-matrix walkthrough">
   <div class="stage">
-    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="glow" aria-hidden="true"></div>
+    <canvas id="world-canvas" class="world-canvas" aria-hidden="true"></canvas>
 
     <div class="intro">
       <p class="eyebrow">
@@ -39,24 +38,109 @@
       </p>
       <h1>Finding <br>your rhythm.</h1>
       <p class="sub">Track sessions. Keep the signal.</p>
-      <p class="intro-cta">Scroll to play the dot-matrix tour</p>
+      <p class="intro-cta">Scroll to move across the range</p>
     </div>
 
-    <div class="device-wrap">
-      <div class="device" role="img" aria-label="Interactive dot-matrix preview of Climbing Logbook on iPhone">
-        <div class="bezel">
-          <div class="screen">
-            <div class="island-live" aria-hidden="true">
-              <span class="island-dot"></span>
-              <span class="island-label">V4 · 3</span>
-            </div>
-            <canvas id="stage-canvas" aria-hidden="true"></canvas>
+    <div class="constellations" aria-hidden="true">
+      <!-- 01 · Log -->
+      <div class="constellation" data-scene="log">
+        <div class="float-el float-pill is-dark">
+          <span class="live-dot" data-live-dot></span>
+          <span data-live="island">V4 · 3</span>
+        </div>
+        <div class="float-el float-card">
+          <canvas class="w-dial" data-widget="log-dial"></canvas>
+        </div>
+        <div class="float-el float-card">
+          <canvas class="w-trail" data-widget="log-trail"></canvas>
+        </div>
+      </div>
+
+      <!-- 02 · Review -->
+      <div class="constellation" data-scene="review">
+        <div class="float-el float-row">
+          <div class="float-card">
+            <canvas class="w-ring" data-widget="review-ring"></canvas>
+          </div>
+          <div class="float-card">
+            <canvas class="w-bars" data-widget="review-bars"></canvas>
           </div>
         </div>
-        <i class="btn-hw b1" aria-hidden="true"></i>
-        <i class="btn-hw b2" aria-hidden="true"></i>
-        <i class="btn-hw b3" aria-hidden="true"></i>
-        <i class="btn-hw b4" aria-hidden="true"></i>
+        <div class="float-el float-pill">
+          <span class="live-dot" style="background: var(--flash)"></span>
+          <span>Gym Crowd: <strong data-live="crowd">Moderate</strong></span>
+        </div>
+      </div>
+
+      <!-- 03 · Body -->
+      <div class="constellation" data-scene="body">
+        <div class="float-el float-card">
+          <canvas class="w-meters" data-widget="body-meters"></canvas>
+        </div>
+        <div class="float-el float-card">
+          <canvas class="w-trend" data-widget="body-trend"></canvas>
+        </div>
+      </div>
+
+      <!-- 04 · Projects -->
+      <div class="constellation" data-scene="projects">
+        <div class="float-el float-open">
+          <canvas class="w-route" data-widget="project-route"></canvas>
+        </div>
+        <div class="float-el float-pill">
+          <span class="live-dot" style="background: var(--project)"></span>
+          <span data-live="highpoint">HIGH POINT 9/12</span>
+        </div>
+      </div>
+
+      <!-- 05 · Style -->
+      <div class="constellation" data-scene="style">
+        <div class="float-el float-open">
+          <canvas class="w-radar" data-widget="style-radar"></canvas>
+        </div>
+        <div class="float-el float-pill">
+          <span class="live-dot" style="background: var(--accent)"></span>
+          <span>CLIMBING DNA · BALANCED CRIMP</span>
+        </div>
+      </div>
+
+      <!-- 06 · Archive -->
+      <div class="constellation" data-scene="archive">
+        <div class="float-el float-card">
+          <canvas class="w-skyline" data-widget="archive-skyline"></canvas>
+        </div>
+        <div class="float-el float-pill">
+          <span class="live-dot" style="background: var(--flash)"></span>
+          <span data-live="hud">V7 · 14 CLIMBS</span>
+        </div>
+      </div>
+
+      <!-- 07 · AI Coach -->
+      <div class="constellation" data-scene="coach">
+        <div class="float-el float-open">
+          <canvas class="w-wave" data-widget="coach-wave"></canvas>
+        </div>
+        <div class="float-el float-card">
+          <canvas class="w-plan" data-widget="coach-plan"></canvas>
+        </div>
+        <div class="float-el float-pill is-dark">
+          <span class="live-dot"></span>
+          <span>NEXT FOCUS: FOOTWORK</span>
+        </div>
+      </div>
+
+      <!-- 08 · Stats & Widgets -->
+      <div class="constellation" data-scene="overall">
+        <div class="float-el float-pill">
+          <span class="live-dot" style="background: var(--send)"></span>
+          <span data-live="stat">V7 · 84% SEND</span>
+        </div>
+        <div class="float-el float-card">
+          <canvas class="w-gym" data-widget="overall-gym"></canvas>
+        </div>
+        <div class="float-el float-card">
+          <canvas class="w-widgets" data-widget="overall-widgets"></canvas>
+        </div>
       </div>
     </div>
 
@@ -111,7 +195,7 @@
       </li>
     </ol>
 
-    <div class="dot-rail" aria-label="Jump to feature">
+    <div class="dot-rail" aria-label="Jump to landmark">
       <button type="button" aria-label="01 Log" aria-current="step"></button>
       <button type="button" aria-label="02 Review"></button>
       <button type="button" aria-label="03 Body"></button>
@@ -122,7 +206,7 @@
       <button type="button" aria-label="08 Stats and Widgets"></button>
     </div>
 
-    <p class="note">Interactive dot-matrix previews built for iOS 26 Liquid Glass.</p>
+    <p class="note">Interactive dot-matrix elements built for iOS 26 Liquid Glass.</p>
     <div class="progress" aria-hidden="true"><i></i></div>
   </div>
 </section>

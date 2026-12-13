@@ -4,19 +4,31 @@
   const Engine = window.DotMatrixEngine;
   if (!Engine) return;
 
+  const LANDMARK_INDEX = {
+    log: 1,
+    review: 2,
+    body: 3,
+    projects: 4,
+    style: 5,
+    archive: 6,
+    coach: 7,
+    overall: 8
+  };
+
   const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
   let isTransitioning = false;
   let currentSlug = document.body.dataset.feature || "log";
+  let cameraX = LANDMARK_INDEX[currentSlug] || 1;
+  let targetCameraX = cameraX;
   let autoStart = performance.now();
   let isManualScrub = false;
-  let manualP = 0.78;
+  let manualP = 0.80;
   let sceneOpts = { variant: "flash", dayMode: "weekday" };
 
   function getControls() {
     return {
-      canvas: document.getElementById("feature-canvas"),
-      islandDot: document.querySelector(".island-dot"),
-      islandLabel: document.querySelector(".island-label"),
+      worldCanvas: document.getElementById("world-canvas"),
+      cluster: document.querySelector(".fp-float-cluster"),
       scrub: document.getElementById("fp-scrub"),
       replayBtn: document.getElementById("fp-replay"),
       variantWrap: document.getElementById("fp-variants")
@@ -83,28 +95,58 @@
   }
 
   function loop(nowMs) {
-    const { canvas, islandDot, islandLabel, scrub } = getControls();
-    if (canvas) {
-      let p = manualP;
-      if (!isManualScrub) {
-        if (mqReduce.matches) {
-          p = 0.78;
-        } else {
-          const cycle = ((nowMs - autoStart) % 4200) / 4200;
-          const t = cycle < 0.76 ? cycle / 0.76 : 1;
-          p = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        }
-        if (scrub) scrub.value = String(Math.round(p * 100));
-      }
+    const { worldCanvas, cluster, scrub } = getControls();
+    const nowSec = mqReduce.matches ? 0 : nowMs / 1000;
 
-      const fit = Engine.syncCanvasSize(canvas);
-      if (fit) {
-        Engine.renderScene(currentSlug, fit.ctx, fit.w, fit.h, p, mqReduce.matches ? 0 : nowMs / 1000, sceneOpts);
+    let p = manualP;
+    if (!isManualScrub) {
+      if (mqReduce.matches) {
+        p = 0.80;
+      } else {
+        const cycle = ((nowMs - autoStart) % 4200) / 4200;
+        const t = cycle < 0.76 ? cycle / 0.76 : 1;
+        p = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
-      const meta = Engine.getIslandMeta(currentSlug, p);
-      if (islandDot) islandDot.style.backgroundColor = meta.color;
-      if (islandLabel) islandLabel.textContent = meta.label;
+      if (scrub) scrub.value = String(Math.round(p * 100));
     }
+
+    cameraX += (targetCameraX - cameraX) * 0.08;
+    if (Math.abs(targetCameraX - cameraX) < 0.002) cameraX = targetCameraX;
+
+    if (worldCanvas) {
+      const worldFit = Engine.syncCanvasSize(worldCanvas);
+      if (worldFit) {
+        Engine.renderOutdoorWorld(worldFit.ctx, worldFit.w, worldFit.h, cameraX, nowSec, (LANDMARK_INDEX[currentSlug] || 1) - 1, p);
+      }
+    }
+
+    if (cluster) {
+      cluster.querySelectorAll("canvas[data-widget]").forEach((cv) => {
+        const fit = Engine.syncCanvasSize(cv);
+        if (fit) {
+          Engine.renderWidget(cv.dataset.widget, fit.ctx, fit.w, fit.h, p, nowSec, sceneOpts);
+        }
+      });
+
+      const readouts = Engine.getLiveReadouts(currentSlug, p, sceneOpts);
+      const islandTxt = cluster.querySelector("[data-live='island']");
+      const islandDot = cluster.querySelector("[data-live-dot]");
+      if (islandTxt && readouts.island) islandTxt.textContent = readouts.island;
+      if (islandDot && readouts.islandColor) islandDot.style.backgroundColor = readouts.islandColor;
+
+      const crowdTxt = cluster.querySelector("[data-live='crowd']");
+      if (crowdTxt && readouts.crowd) crowdTxt.textContent = readouts.crowd;
+
+      const hpTxt = cluster.querySelector("[data-live='highpoint']");
+      if (hpTxt && readouts.highPoint) hpTxt.textContent = readouts.highPoint;
+
+      const hudTxt = cluster.querySelector("[data-live='hud']");
+      if (hudTxt && readouts.hud) hudTxt.textContent = readouts.hud;
+
+      const statTxt = cluster.querySelector("[data-live='stat']");
+      if (statTxt && readouts.stat) statTxt.textContent = readouts.stat;
+    }
+
     requestAnimationFrame(loop);
   }
 
@@ -118,16 +160,18 @@
         const parser = new DOMParser();
         const newDoc = parser.parseFromString(htmlText, "text/html");
         const newBody = newDoc.querySelector(".fp-body");
+        const newCluster = newDoc.querySelector(".fp-float-cluster");
         const newSlug = newDoc.body.dataset.feature;
         const newTitle = newDoc.title;
         const newPillNav = newDoc.querySelector(".fp-more nav");
 
-        if (!newBody || !newSlug) {
+        if (!newBody || !newCluster || !newSlug) {
           window.location.href = targetUrl;
           return;
         }
 
         const currentBody = document.querySelector(".fp-body");
+        const currentCluster = document.querySelector(".fp-float-cluster");
         currentBody.classList.remove("fp-animate-in");
         currentBody.classList.add("fp-animate-out");
 
@@ -136,12 +180,15 @@
           currentBody.classList.remove("fp-animate-out");
           currentBody.classList.add("fp-animate-in");
 
+          currentCluster.innerHTML = newCluster.innerHTML;
+
           if (newPillNav) {
             const currentNav = document.querySelector(".fp-more nav");
             if (currentNav) currentNav.innerHTML = newPillNav.innerHTML;
           }
 
           currentSlug = newSlug;
+          targetCameraX = LANDMARK_INDEX[newSlug] || 1;
           document.body.dataset.feature = newSlug;
           isManualScrub = false;
           autoStart = performance.now();
