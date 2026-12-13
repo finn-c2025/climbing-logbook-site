@@ -18,7 +18,7 @@
   const mqMobile = matchMedia("(max-width: 767px)");
   const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const INTRO = 36;
+  const INTRO = 18;
   const PLAY = 64;
   const HOLD = 42;
   const LAST_HOLD = 74;
@@ -111,6 +111,7 @@
     story.style.height = total + innerHeight + "px";
     top = story.getBoundingClientRect().top + scrollY;
     onScroll();
+    renderScroll(target, performance.now());
   }
 
   function onScroll() {
@@ -174,10 +175,12 @@
     }
 
     // Intro headline fades & rises away as camera leaves trailhead
-    const ioAlpha = 1 - clamp(pos / (INTRO * vh * 0.65));
-    intro.style.opacity = ioAlpha.toFixed(3);
-    intro.style.transform = `translate3d(0, calc(-56% - ${((1 - ioAlpha) * 32).toFixed(1)}px), 0)`;
-    intro.style.visibility = ioAlpha < 0.01 ? "hidden" : "visible";
+    if (intro) {
+      const ioAlpha = 1 - clamp(pos / (INTRO * vh * 0.65));
+      intro.style.opacity = ioAlpha.toFixed(3);
+      intro.style.transform = `translate3d(0, calc(-50% - ${((1 - ioAlpha) * 32).toFixed(1)}px), 0)`;
+      intro.style.visibility = ioAlpha < 0.01 ? "hidden" : "visible";
+    }
 
     // Cards & Floating Constellations
     cards.forEach((c, i) => {

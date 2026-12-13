@@ -208,12 +208,11 @@
   ];
 
   function terrainRidgeY(worldX, w, h) {
-    const baseFloor = h * 0.74;
-    // Repeating multi-peak alpine range with natural shoulders + crag micro-detail
+    const baseFloor = h * 0.78;
     const u = worldX / Math.max(w, 600);
-    const pA = Math.exp(-Math.pow((positiveMod(u, 1.4) - 0.38) / 0.22, 2)) * 136;
-    const pB = Math.exp(-Math.pow((positiveMod(u + 0.55, 1.7) - 0.62) / 0.26, 2)) * 168;
-    const pC = Math.exp(-Math.pow((positiveMod(u + 0.18, 1.1) - 0.50) / 0.18, 2)) * 96;
+    const pA = Math.exp(-Math.pow((positiveMod(u, 1.4) - 0.38) / 0.22, 2)) * 165;
+    const pB = Math.exp(-Math.pow((positiveMod(u + 0.55, 1.7) - 0.62) / 0.26, 2)) * 210;
+    const pC = Math.exp(-Math.pow((positiveMod(u + 0.18, 1.1) - 0.50) / 0.18, 2)) * 120;
     const crag = Math.sin(worldX * 0.042) * 5.0 + Math.sin(worldX * 0.105) * 2.2;
     return baseFloor - Math.max(pA, pB, pC) + crag;
   }
@@ -279,36 +278,57 @@
       dot(ctx, px, py, 1.35, PALETTE.accentBright, shimmer);
     }
 
-    // 4. Exact Background Range (9px pitch, inkPrimary 0.065)
+    // 4. Exact Background Range (batched path, 9px pitch, inkPrimary 0.065)
+    ctx.save();
+    ctx.fillStyle = "rgba(14, 34, 41, 0.07)";
+    ctx.beginPath();
     for (let cx = 4; cx < w; cx += 9) {
       const worldX = cx + scrollX * 0.42;
       const phase = positiveMod(worldX * 0.0045 + 0.2, 1.0);
-      const tri = (1.0 - Math.abs(phase * 2.0 - 1.0)) * 78;
-      const ry = h * 0.62 - tri + Math.sin(worldX * 0.024) * 18 + Math.sin(worldX * 0.068) * 6;
+      const tri = (1.0 - Math.abs(phase * 2.0 - 1.0)) * 92;
+      const ry = h * 0.64 - tri + Math.sin(worldX * 0.024) * 18 + Math.sin(worldX * 0.068) * 6;
       for (let cy = ry; cy < h; cy += 9) {
-        dot(ctx, cx, cy, 1.25, PALETTE.ink, 0.065);
+        ctx.moveTo(cx + 1.25, cy);
+        ctx.arc(cx, cy, 1.25, 0, Math.PI * 2);
       }
     }
+    ctx.fill();
 
-    // 5. Exact Foreground Range (7px pitch, 3-band depth shading)
+    // 5. Exact Foreground Range (4 alpha-bucketed paths, 7px pitch, 3-band depth shading)
+    const crestPath = new Path2D();
+    const tealHiPath = new Path2D();
+    const tealMidPath = new Path2D();
+    const fadePath = new Path2D();
+
     for (let cx = 3.5; cx < w; cx += 7) {
       const worldX = cx + scrollX;
       const rY = terrainRidgeY(worldX, w, h);
       for (let cy = rY; cy <= h; cy += 7) {
         const depth = cy - rY;
         if (depth < 7.5) {
-          dot(ctx, cx, cy, 2.15, PALETTE.ink, 0.76);
-        } else if (depth < 46) {
-          const t = (depth - 7.5) / 38.5;
-          dot(ctx, cx, cy, 1.80, PALETTE.accent, 0.56 - t * 0.26);
+          crestPath.moveTo(cx + 2.15, cy);
+          crestPath.arc(cx, cy, 2.15, 0, Math.PI * 2);
+        } else if (depth < 28) {
+          tealHiPath.moveTo(cx + 1.8, cy);
+          tealHiPath.arc(cx, cy, 1.8, 0, Math.PI * 2);
+        } else if (depth < 56) {
+          tealMidPath.moveTo(cx + 1.65, cy);
+          tealMidPath.arc(cx, cy, 1.65, 0, Math.PI * 2);
         } else {
-          const span = Math.max(h - (rY + 46), 1);
-          const t = clamp((depth - 46) / span);
-          const alpha = 0.24 * (1.0 - t * 0.78);
-          dot(ctx, cx, cy, 1.45, t < 0.65 ? PALETTE.accent : PALETTE.ink, t < 0.65 ? alpha : 0.05 + (1.0 - t) * 0.07);
+          fadePath.moveTo(cx + 1.4, cy);
+          fadePath.arc(cx, cy, 1.4, 0, Math.PI * 2);
         }
       }
     }
+    ctx.fillStyle = "rgba(14, 34, 41, 0.78)";
+    ctx.fill(crestPath);
+    ctx.fillStyle = "rgba(15, 118, 126, 0.56)";
+    ctx.fill(tealHiPath);
+    ctx.fillStyle = "rgba(15, 118, 126, 0.30)";
+    ctx.fill(tealMidPath);
+    ctx.fillStyle = "rgba(14, 34, 41, 0.08)";
+    ctx.fill(fadePath);
+    ctx.restore();
 
     // 6. Basecamp Planted Dot-Matrix Flagpole + Fluttering 6x10 Pennant (at worldX = 0.5 * w)
     const flagWX = w * 0.5;
