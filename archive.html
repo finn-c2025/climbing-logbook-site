@@ -4,75 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archive – Climbing Logbook</title>
-<meta name="description" content="Your archive draws every session as a peak, forming a skyline of your progression you can scrub through and inspect in depth.">
-<meta name="theme-color" content="#030304">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="Every session becomes a natural dot-matrix mountain peak. Scrub horizontally across your skyline and inspect any session in depth.">
+<meta name="theme-color" content="#F7FAFB">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="feature.css">
 </head>
 <body data-feature="archive">
 <header class="nav">
-  <a class="brand" href="index.html" style="pointer-events:auto;text-decoration:none"><i class="dot"></i>Climbing Logbook</a>
-  <a class="soon" href="index.html#features" style="pointer-events:auto;text-decoration:none">All features</a>
+  <a class="brand" href="index.html">
+    <span class="dot-glyph" aria-hidden="true"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i></span>
+    Climbing Logbook
+  </a>
+  <div class="nav-links">
+    <a href="index.html#features">All features</a>
+    <a href="support.html">Support</a>
+    <a class="soon" href="index.html#pro">Climbing Pro</a>
+  </div>
 </header>
 
 <div class="fp-stage">
   <main class="fp">
     <div class="fp-phone">
-      <div class="phone" role="img" aria-label="Climbing Logbook Archive screen in an iPhone frame">
+      <div class="device" role="img" aria-label="Interactive dot-matrix preview of Mountain Range Archive">
         <div class="bezel">
           <div class="screen">
-            <div class="island" aria-hidden="true"></div>
-            <div class="fp-screen-container">
-              <video class="clip is-active" id="v" muted loop playsinline autoplay preload="metadata" poster="feature-archive.jpg" tabindex="-1" aria-hidden="true" disablepictureinpicture>
-                <source src="feature-archive.mp4" type="video/mp4">
-              </video>
+            <div class="island-live" aria-hidden="true">
+              <span class="island-dot"></span>
+              <span class="island-label">V7 · 14</span>
             </div>
+            <canvas id="feature-canvas" aria-hidden="true"></canvas>
           </div>
         </div>
-        <i class="btn b1" aria-hidden="true"></i>
-        <i class="btn b2" aria-hidden="true"></i>
-        <i class="btn b3" aria-hidden="true"></i>
-        <i class="btn b4" aria-hidden="true"></i>
+        <i class="btn-hw b1" aria-hidden="true"></i>
+        <i class="btn-hw b2" aria-hidden="true"></i>
+        <i class="btn-hw b3" aria-hidden="true"></i>
+        <i class="btn-hw b4" aria-hidden="true"></i>
+      </div>
+      <div class="fp-controls">
+        <div class="fp-scrub-row">
+          <input id="fp-scrub" type="range" min="0" max="100" value="78" aria-label="Scrub animation progress">
+          <button id="fp-replay" type="button" class="fp-pill-btn">Replay</button>
+        </div>
+        <div id="fp-variants" class="fp-variant-row"></div>
       </div>
     </div>
 
     <div class="fp-body fp-animate-in">
-      <p class="fp-eyebrow anim-delay-1">06 / 07 · Archive</p>
-      <h1 class="anim-delay-2">Mountain range & history.</h1>
-      <p class="lede anim-delay-3">Your archive draws every session as a peak, forming a skyline of your progression you can scrub through and inspect in depth.</p>
-      
-      <p class="fp-section-title anim-delay-4">How it works</p>
-      <ol class="steps anim-delay-4">
-        <li><div class="step-content"><strong>Peaks for sessions.</strong><span>Press and hold the archive icon on Home to open landscape peaks arranged by week.</span></div></li>
-        <li><div class="step-content"><strong>Scrub the skyline.</strong><span>Slide smoothly along the mountain range to preview dates, gyms, and top grades.</span></div></li>
-        <li><div class="step-content"><strong>Detailed climb list.</strong><span>Tap any session to see every logged problem with outcomes, attempts, and wall angles.</span></div></li>
-        <li><div class="step-content"><strong>Session comparison.</strong><span>Swipe down on any day to see rank, feel averages, and percentage changes vs previous sessions.</span></div></li>
+      <p class="fp-eyebrow">06 / 08 · Archive</p>
+      <h1>Mountain range &amp; history.</h1>
+      <p class="lede">Every logged session rises as a natural dot-matrix peak across an endless alpine horizon, with clouds and birds drifting overhead.</p>
+
+      <p class="fp-section-title">How it works</p>
+      <ol class="steps">
+        <li><div class="step-content"><strong>Natural varied peaks.</strong><span>Higher grades and sends build taller ridges arranged chronologically across your skyline.</span></div></li>
+        <li><div class="step-content"><strong>Scrub the horizon.</strong><span>Drag smoothly left or right to preview dates, gyms, climb counts and top grades.</span></div></li>
+        <li><div class="step-content"><strong>In-depth dot-matrix session view.</strong><span>Tap any session to inspect every climb, outcome badge, angle and feel average.</span></div></li>
+        <li><div class="step-content"><strong>Private Cloud Sync (Pro).</strong><span>Back up your sessions securely to your signed-in account (photos always stay local).</span></div></li>
       </ol>
-      
-      <p class="tip anim-delay-5">Session duration is shown in hours and minutes (e.g. 1.2h), making short and long sessions instantly comparable.</p>
-      
-      <div class="fp-nav anim-delay-5">
+
+      <p class="tip">Session duration displays cleanly in hours and tenths (e.g. 1.2h) so short and long sessions compare at a glance.</p>
+
+      <div class="fp-nav">
         <a class="btn-more" href="style.html"><span aria-hidden="true">←</span> Style</a>
-        <a class="btn-more btn-accent" href="overall.html">Next: Overall <span aria-hidden="true">→</span></a>
+        <a class="btn-more btn-accent" href="coach.html">Next: AI Coach <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </main>
 
   <section class="fp-more" aria-label="All features">
     <nav>
-      <a href="log.html">01 Log</a><a href="review.html">02 Review</a><a href="body.html">03 Body</a><a href="projects.html">04 Projects</a><a href="style.html">05 Style</a><a href="archive.html" aria-current="page">06 Archive</a><a href="overall.html">07 Overall</a>
+      <a href="log.html">01 Log</a>
+      <a href="review.html">02 Review</a>
+      <a href="body.html">03 Body</a>
+      <a href="projects.html">04 Projects</a>
+      <a href="style.html">05 Style</a>
+      <a href="archive.html" aria-current="page">06 Archive</a>
+      <a href="coach.html">07 AI Coach</a>
+      <a href="overall.html">08 Stats</a>
     </nav>
   </section>
 </div>
 
-<p class="fp-disc">Screens shown are from an active design preview. Features and typography may evolve before release.</p>
+<p class="fp-disc">Interactive dot-matrix preview. Design and metrics adapt to your logged sessions in the iOS 26 app.</p>
 
 <footer class="foot">
-  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="accessibility.html">Accessibility</a></nav>
-  <p>© 2026 Climbing Logbook. Apple, iPhone and iOS are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
+  <nav aria-label="Legal and Support">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="support.html">Support</a>
+    <a href="legal.html">Legal Notice</a>
+    <a href="accessibility.html">Accessibility</a>
+  </nav>
+  <p>© 2026 Climbing Logbook (Finn Cooper, United Kingdom). Apple, iPhone, iOS and App Store are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
 </footer>
 
+<script src="dotmatrix-scenes.js"></script>
 <script src="feature.js"></script>
 </body>
 </html>

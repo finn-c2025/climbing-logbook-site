@@ -3,57 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overall – Climbing Logbook</title>
-<meta name="description" content="One page that adds up everything you have logged: your hardest send, how often you send, and how you felt.">
-<meta name="theme-color" content="#030304">
-<meta name="color-scheme" content="dark">
+<title>Stats, Gym Timings &amp; Widgets – Climbing Logbook</title>
+<meta name="description" content="30-day form stats, weekday vs weekend community gym busyness graphs, and animated dot-matrix Home and Lock Screen widgets.">
+<meta name="theme-color" content="#F7FAFB">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="feature.css">
 </head>
 <body data-feature="overall">
 <header class="nav">
-  <a class="brand" href="index.html" style="pointer-events:auto;text-decoration:none"><i class="dot"></i>Climbing Logbook</a>
-  <a class="soon" href="index.html#features" style="pointer-events:auto;text-decoration:none">All features</a>
+  <a class="brand" href="index.html">
+    <span class="dot-glyph" aria-hidden="true"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i></span>
+    Climbing Logbook
+  </a>
+  <div class="nav-links">
+    <a href="index.html#features">All features</a>
+    <a href="support.html">Support</a>
+    <a class="soon" href="index.html#pro">Climbing Pro</a>
+  </div>
 </header>
 
 <div class="fp-stage">
   <main class="fp">
     <div class="fp-phone">
-      <div class="phone" role="img" aria-label="Climbing Logbook Overall screen in an iPhone frame">
+      <div class="device" role="img" aria-label="Interactive dot-matrix preview of Stats, Gym Timings and Widgets">
         <div class="bezel">
           <div class="screen">
-            <div class="island" aria-hidden="true"></div>
-            <div class="fp-screen-container">
-              <video class="clip is-active" id="v" muted loop playsinline autoplay preload="metadata" poster="clip-overall.jpg" tabindex="-1" aria-hidden="true" disablepictureinpicture>
-                <source src="clip-overall.mp4" type="video/mp4">
-              </video>
+            <div class="island-live" aria-hidden="true">
+              <span class="island-dot"></span>
+              <span class="island-label">PRO · V7</span>
             </div>
+            <canvas id="feature-canvas" aria-hidden="true"></canvas>
           </div>
         </div>
-        <i class="btn b1" aria-hidden="true"></i>
-        <i class="btn b2" aria-hidden="true"></i>
-        <i class="btn b3" aria-hidden="true"></i>
-        <i class="btn b4" aria-hidden="true"></i>
+        <i class="btn-hw b1" aria-hidden="true"></i>
+        <i class="btn-hw b2" aria-hidden="true"></i>
+        <i class="btn-hw b3" aria-hidden="true"></i>
+        <i class="btn-hw b4" aria-hidden="true"></i>
+      </div>
+      <div class="fp-controls">
+        <div class="fp-scrub-row">
+          <input id="fp-scrub" type="range" min="0" max="100" value="78" aria-label="Scrub animation progress">
+          <button id="fp-replay" type="button" class="fp-pill-btn">Replay</button>
+        </div>
+        <div id="fp-variants" class="fp-variant-row"></div>
       </div>
     </div>
 
     <div class="fp-body fp-animate-in">
-      <p class="fp-eyebrow anim-delay-1">07 / 07 · Overall</p>
-      <h1 class="anim-delay-2">Overall stats.</h1>
-      <p class="lede anim-delay-3">One page that adds up everything you have logged: your hardest send, how often you send, and how you felt.</p>
-      
-      <p class="fp-section-title anim-delay-4">How it works</p>
-      <ol class="steps anim-delay-4">
-        <li><div class="step-content"><strong>One swipe away.</strong><span>From Home, swipe sideways or tap Swipe for stats.</span></div></li>
-        <li><div class="step-content"><strong>Hardest send & send rate.</strong><span>Hero numbers count up smoothly at the top of the screen.</span></div></li>
-        <li><div class="step-content"><strong>Feel breakdown.</strong><span>Average exertion, finger feeling and body feel across your training.</span></div></li>
-        <li><div class="step-content"><strong>30-day focus.</strong><span>Stats automatically focus on your last 30 days when active, reflecting current form.</span></div></li>
+      <p class="fp-eyebrow">08 / 08 · Stats, Gym Timings &amp; Widgets <span class="pro-tag">PRO</span></p>
+      <h1>Form, crowd timings &amp; widgets.</h1>
+      <p class="lede">Track 30-day form, check Weekday vs Weekend gym busyness right beside the gym map, and pin dot-matrix widgets to your Home Screen.</p>
+
+      <p class="fp-section-title">How it works</p>
+      <ol class="steps">
+        <li><div class="step-content"><strong>30-day rolling form.</strong><span>Hardest send, send rate and feel averages stay focused on how you are climbing right now.</span></div></li>
+        <li><div class="step-content"><strong>Weekday &amp; Weekend gym timings.</strong><span>Anonymous community check-ins estimate quiet vs peak hours for your gym (with a clear general baseline when new).</span></div></li>
+        <li><div class="step-content"><strong>Dot-matrix widgets.</strong><span>Ascent Pulse, Project Blueprint and Lock Screen Summit widgets update automatically as you log.</span></div></li>
+        <li><div class="step-content"><strong>Ultra-compact Dynamic Island.</strong><span>Live Activity stays compact beside your status bar and expands into a quick-log dot trail.</span></div></li>
       </ol>
-      
-      <p class="tip anim-delay-5">Stats use your last 30 days when you have recent sessions, so they reflect how you are climbing now.</p>
-      
-      <div class="fp-nav anim-delay-5">
-        <a class="btn-more" href="archive.html"><span aria-hidden="true">←</span> Archive</a>
+
+      <p class="tip">Live Gym Timings and Home/Lock Screen Widgets are part of Climbing Pro. Live Activity is included free for all climbers.</p>
+
+      <div class="fp-nav">
+        <a class="btn-more" href="coach.html"><span aria-hidden="true">←</span> AI Coach</a>
         <a class="btn-more btn-accent" href="index.html#features">Back to tour <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -61,18 +74,32 @@
 
   <section class="fp-more" aria-label="All features">
     <nav>
-      <a href="log.html">01 Log</a><a href="review.html">02 Review</a><a href="body.html">03 Body</a><a href="projects.html">04 Projects</a><a href="style.html">05 Style</a><a href="archive.html">06 Archive</a><a href="overall.html" aria-current="page">07 Overall</a>
+      <a href="log.html">01 Log</a>
+      <a href="review.html">02 Review</a>
+      <a href="body.html">03 Body</a>
+      <a href="projects.html">04 Projects</a>
+      <a href="style.html">05 Style</a>
+      <a href="archive.html">06 Archive</a>
+      <a href="coach.html">07 AI Coach</a>
+      <a href="overall.html" aria-current="page">08 Stats</a>
     </nav>
   </section>
 </div>
 
-<p class="fp-disc">Screens shown are from an active design preview. Features and typography may evolve before release.</p>
+<p class="fp-disc">Interactive dot-matrix preview. Design and metrics adapt to your logged sessions in the iOS 26 app.</p>
 
 <footer class="foot">
-  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="accessibility.html">Accessibility</a></nav>
-  <p>© 2026 Climbing Logbook. Apple, iPhone and iOS are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
+  <nav aria-label="Legal and Support">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="support.html">Support</a>
+    <a href="legal.html">Legal Notice</a>
+    <a href="accessibility.html">Accessibility</a>
+  </nav>
+  <p>© 2026 Climbing Logbook (Finn Cooper, United Kingdom). Apple, iPhone, iOS and App Store are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
 </footer>
 
+<script src="dotmatrix-scenes.js"></script>
 <script src="feature.js"></script>
 </body>
 </html>

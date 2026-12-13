@@ -4,55 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Review – Climbing Logbook</title>
-<meta name="description" content="When you finish, a review screen shows how the session went and lets you tidy up before it is saved.">
-<meta name="theme-color" content="#030304">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="Finish your session and go straight into an interactive dot-matrix review with send rate, grade breakdown, and quick gym crowd tagging.">
+<meta name="theme-color" content="#F7FAFB">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="feature.css">
 </head>
 <body data-feature="review">
 <header class="nav">
-  <a class="brand" href="index.html" style="pointer-events:auto;text-decoration:none"><i class="dot"></i>Climbing Logbook</a>
-  <a class="soon" href="index.html#features" style="pointer-events:auto;text-decoration:none">All features</a>
+  <a class="brand" href="index.html">
+    <span class="dot-glyph" aria-hidden="true"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i></span>
+    Climbing Logbook
+  </a>
+  <div class="nav-links">
+    <a href="index.html#features">All features</a>
+    <a href="support.html">Support</a>
+    <a class="soon" href="index.html#pro">Climbing Pro</a>
+  </div>
 </header>
 
 <div class="fp-stage">
   <main class="fp">
     <div class="fp-phone">
-      <div class="phone" role="img" aria-label="Climbing Logbook Review screen in an iPhone frame">
+      <div class="device" role="img" aria-label="Interactive dot-matrix preview of Session Review">
         <div class="bezel">
           <div class="screen">
-            <div class="island" aria-hidden="true"></div>
-            <div class="fp-screen-container">
-              <video class="clip is-active" id="v" muted loop playsinline autoplay preload="metadata" poster="clip2.jpg" tabindex="-1" aria-hidden="true" disablepictureinpicture>
-                <source src="clip2.mp4" type="video/mp4">
-              </video>
+            <div class="island-live" aria-hidden="true">
+              <span class="island-dot"></span>
+              <span class="island-label">82%</span>
             </div>
+            <canvas id="feature-canvas" aria-hidden="true"></canvas>
           </div>
         </div>
-        <i class="btn b1" aria-hidden="true"></i>
-        <i class="btn b2" aria-hidden="true"></i>
-        <i class="btn b3" aria-hidden="true"></i>
-        <i class="btn b4" aria-hidden="true"></i>
+        <i class="btn-hw b1" aria-hidden="true"></i>
+        <i class="btn-hw b2" aria-hidden="true"></i>
+        <i class="btn-hw b3" aria-hidden="true"></i>
+        <i class="btn-hw b4" aria-hidden="true"></i>
+      </div>
+      <div class="fp-controls">
+        <div class="fp-scrub-row">
+          <input id="fp-scrub" type="range" min="0" max="100" value="78" aria-label="Scrub animation progress">
+          <button id="fp-replay" type="button" class="fp-pill-btn">Replay</button>
+        </div>
+        <div id="fp-variants" class="fp-variant-row"></div>
       </div>
     </div>
 
     <div class="fp-body fp-animate-in">
-      <p class="fp-eyebrow anim-delay-1">02 / 07 · Review</p>
-      <h1 class="anim-delay-2">Review your session.</h1>
-      <p class="lede anim-delay-3">When you finish, a review screen shows how the session went and lets you tidy up before it is saved.</p>
-      
-      <p class="fp-section-title anim-delay-4">How it works</p>
-      <ol class="steps anim-delay-4">
-        <li><div class="step-content"><strong>Review and end.</strong><span>See your total climbs, sends and top grade in one clean summary.</span></div></li>
-        <li><div class="step-content"><strong>Gym location.</strong><span>Set or correct the gym name, with quick chips for places you climb often.</span></div></li>
-        <li><div class="step-content"><strong>Tweak ratings.</strong><span>Open any climb to fix its wall angle or adjust exertion, finger and body scores.</span></div></li>
-        <li><div class="step-content"><strong>Save immediately.</strong><span>Or choose End immediately to save without changing a thing.</span></div></li>
+      <p class="fp-eyebrow">02 / 08 · Review</p>
+      <h1>Instant session review.</h1>
+      <p class="lede">The moment you end a session, you jump straight into a calm dot-matrix recap — no extra confirmation popups in your way.</p>
+
+      <p class="fp-section-title">How it works</p>
+      <ol class="steps">
+        <li><div class="step-content"><strong>Send-rate dot ring.</strong><span>Watch your completion percentage animate cleanly around a 28-dot dial.</span></div></li>
+        <li><div class="step-content"><strong>Grade pyramid.</strong><span>See every V-grade or Font grade stacked as crisp dot columns with Flash highlights.</span></div></li>
+        <li><div class="step-content"><strong>Anonymous gym busyness.</strong><span>Tap Quiet, Moderate or Busy to help build community gym timing charts.</span></div></li>
+        <li><div class="step-content"><strong>Tidy up anytime.</strong><span>Edit a climb's grade, wall angle or feel sliders before saving to your archive.</span></div></li>
       </ol>
-      
-      <p class="tip anim-delay-5">Prefer to skip it? End immediately saves the session as it is.</p>
-      
-      <div class="fp-nav anim-delay-5">
+
+      <p class="tip">Pro subscribers can also trigger an instant AI Coach session debrief right from the review screen.</p>
+
+      <div class="fp-nav">
         <a class="btn-more" href="log.html"><span aria-hidden="true">←</span> Log</a>
         <a class="btn-more btn-accent" href="body.html">Next: Body <span aria-hidden="true">→</span></a>
       </div>
@@ -61,18 +74,32 @@
 
   <section class="fp-more" aria-label="All features">
     <nav>
-      <a href="log.html">01 Log</a><a href="review.html" aria-current="page">02 Review</a><a href="body.html">03 Body</a><a href="projects.html">04 Projects</a><a href="style.html">05 Style</a><a href="archive.html">06 Archive</a><a href="overall.html">07 Overall</a>
+      <a href="log.html">01 Log</a>
+      <a href="review.html" aria-current="page">02 Review</a>
+      <a href="body.html">03 Body</a>
+      <a href="projects.html">04 Projects</a>
+      <a href="style.html">05 Style</a>
+      <a href="archive.html">06 Archive</a>
+      <a href="coach.html">07 AI Coach</a>
+      <a href="overall.html">08 Stats</a>
     </nav>
   </section>
 </div>
 
-<p class="fp-disc">Screens shown are from an active design preview. Features and typography may evolve before release.</p>
+<p class="fp-disc">Interactive dot-matrix preview. Design and metrics adapt to your logged sessions in the iOS 26 app.</p>
 
 <footer class="foot">
-  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="accessibility.html">Accessibility</a></nav>
-  <p>© 2026 Climbing Logbook. Apple, iPhone and iOS are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
+  <nav aria-label="Legal and Support">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="support.html">Support</a>
+    <a href="legal.html">Legal Notice</a>
+    <a href="accessibility.html">Accessibility</a>
+  </nav>
+  <p>© 2026 Climbing Logbook (Finn Cooper, United Kingdom). Apple, iPhone, iOS and App Store are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
 </footer>
 
+<script src="dotmatrix-scenes.js"></script>
 <script src="feature.js"></script>
 </body>
 </html>

@@ -4,55 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects – Climbing Logbook</title>
-<meta name="description" content="Log a climb as a Project to break it into moves, track how far you get, and keep your beta in one place.">
-<meta name="theme-color" content="#030304">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="Break boulder projects into move-by-move dot-matrix blueprints, track your high point, and keep beta notes and local photos together.">
+<meta name="theme-color" content="#F7FAFB">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="feature.css">
 </head>
 <body data-feature="projects">
 <header class="nav">
-  <a class="brand" href="index.html" style="pointer-events:auto;text-decoration:none"><i class="dot"></i>Climbing Logbook</a>
-  <a class="soon" href="index.html#features" style="pointer-events:auto;text-decoration:none">All features</a>
+  <a class="brand" href="index.html">
+    <span class="dot-glyph" aria-hidden="true"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i></span>
+    Climbing Logbook
+  </a>
+  <div class="nav-links">
+    <a href="index.html#features">All features</a>
+    <a href="support.html">Support</a>
+    <a class="soon" href="index.html#pro">Climbing Pro</a>
+  </div>
 </header>
 
 <div class="fp-stage">
   <main class="fp">
     <div class="fp-phone">
-      <div class="phone" role="img" aria-label="Climbing Logbook Projects screen in an iPhone frame">
+      <div class="device" role="img" aria-label="Interactive dot-matrix preview of Project Blueprint">
         <div class="bezel">
           <div class="screen">
-            <div class="island" aria-hidden="true"></div>
-            <div class="fp-screen-container">
-              <video class="clip is-active" id="v" muted loop playsinline autoplay preload="metadata" poster="feature-projects.jpg" tabindex="-1" aria-hidden="true" disablepictureinpicture>
-                <source src="feature-projects.mp4" type="video/mp4">
-              </video>
+            <div class="island-live" aria-hidden="true">
+              <span class="island-dot"></span>
+              <span class="island-label">9/12</span>
             </div>
+            <canvas id="feature-canvas" aria-hidden="true"></canvas>
           </div>
         </div>
-        <i class="btn b1" aria-hidden="true"></i>
-        <i class="btn b2" aria-hidden="true"></i>
-        <i class="btn b3" aria-hidden="true"></i>
-        <i class="btn b4" aria-hidden="true"></i>
+        <i class="btn-hw b1" aria-hidden="true"></i>
+        <i class="btn-hw b2" aria-hidden="true"></i>
+        <i class="btn-hw b3" aria-hidden="true"></i>
+        <i class="btn-hw b4" aria-hidden="true"></i>
+      </div>
+      <div class="fp-controls">
+        <div class="fp-scrub-row">
+          <input id="fp-scrub" type="range" min="0" max="100" value="78" aria-label="Scrub animation progress">
+          <button id="fp-replay" type="button" class="fp-pill-btn">Replay</button>
+        </div>
+        <div id="fp-variants" class="fp-variant-row"></div>
       </div>
     </div>
 
     <div class="fp-body fp-animate-in">
-      <p class="fp-eyebrow anim-delay-1">04 / 07 · Projects</p>
-      <h1 class="anim-delay-2">Keep your projects.</h1>
-      <p class="lede anim-delay-3">Log a climb as a Project to break it into moves, track how far you get, and keep your beta in one place.</p>
-      
-      <p class="fp-section-title anim-delay-4">How it works</p>
-      <ol class="steps anim-delay-4">
-        <li><div class="step-content"><strong>Set up a project.</strong><span>Name it, pick the grade and wall angle, and choose up to 25 moves.</span></div></li>
-        <li><div class="step-content"><strong>Name the sequence.</strong><span>Label each move—Crimp, Pinch, Heel Hook—so the sequence makes sense to you.</span></div></li>
-        <li><div class="step-content"><strong>Track high point.</strong><span>Tap a move to mark progress. Reach the final move and it counts as a send.</span></div></li>
-        <li><div class="step-content"><strong>Record burns & beta.</strong><span>Add a burn after each attempt and keep your beta notes together.</span></div></li>
+      <p class="fp-eyebrow">04 / 08 · Projects</p>
+      <h1>Project Blueprints.</h1>
+      <p class="lede">Turn multi-session boulders into interactive dot-matrix route maps. Log burns, dial in sequences, and celebrate the top-out.</p>
+
+      <p class="fp-section-title">How it works</p>
+      <ol class="steps">
+        <li><div class="step-content"><strong>Map up to 25 moves.</strong><span>Name each hold or movement — Crimp, Heel Hook, Crux — on a clean blueprint grid.</span></div></li>
+        <li><div class="step-content"><strong>Tap your high point.</strong><span>Record how far you got on each burn; reaching the final move logs the send automatically.</span></div></li>
+        <li><div class="step-content"><strong>Keep beta &amp; photos local.</strong><span>Attach route photos and beta notes that stay privately on your iPhone.</span></div></li>
+        <li><div class="step-content"><strong>Jump back in fast.</strong><span>Active projects appear right inside your Lab and session list for one-tap resuming.</span></div></li>
       </ol>
-      
-      <p class="tip anim-delay-5">Project climbs show in your session list with their move count and high point, and tapping one jumps straight back into it.</p>
-      
-      <div class="fp-nav anim-delay-5">
+
+      <p class="tip">No projects yet? The Lab opens with a clean dot-matrix Project Blueprint setup card so you can build one in seconds.</p>
+
+      <div class="fp-nav">
         <a class="btn-more" href="body.html"><span aria-hidden="true">←</span> Body</a>
         <a class="btn-more btn-accent" href="style.html">Next: Style <span aria-hidden="true">→</span></a>
       </div>
@@ -61,18 +74,32 @@
 
   <section class="fp-more" aria-label="All features">
     <nav>
-      <a href="log.html">01 Log</a><a href="review.html">02 Review</a><a href="body.html">03 Body</a><a href="projects.html" aria-current="page">04 Projects</a><a href="style.html">05 Style</a><a href="archive.html">06 Archive</a><a href="overall.html">07 Overall</a>
+      <a href="log.html">01 Log</a>
+      <a href="review.html">02 Review</a>
+      <a href="body.html">03 Body</a>
+      <a href="projects.html" aria-current="page">04 Projects</a>
+      <a href="style.html">05 Style</a>
+      <a href="archive.html">06 Archive</a>
+      <a href="coach.html">07 AI Coach</a>
+      <a href="overall.html">08 Stats</a>
     </nav>
   </section>
 </div>
 
-<p class="fp-disc">Screens shown are from an active design preview. Features and typography may evolve before release.</p>
+<p class="fp-disc">Interactive dot-matrix preview. Design and metrics adapt to your logged sessions in the iOS 26 app.</p>
 
 <footer class="foot">
-  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="accessibility.html">Accessibility</a></nav>
-  <p>© 2026 Climbing Logbook. Apple, iPhone and iOS are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
+  <nav aria-label="Legal and Support">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="support.html">Support</a>
+    <a href="legal.html">Legal Notice</a>
+    <a href="accessibility.html">Accessibility</a>
+  </nav>
+  <p>© 2026 Climbing Logbook (Finn Cooper, United Kingdom). Apple, iPhone, iOS and App Store are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
 </footer>
 
+<script src="dotmatrix-scenes.js"></script>
 <script src="feature.js"></script>
 </body>
 </html>

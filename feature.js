@@ -1,110 +1,171 @@
-// Apple-style Dynamic In-Depth Transitions for Climbing Logbook
-(function () {
-  'use strict';
+(() => {
+  "use strict";
 
-  var currentSlug = document.body.dataset.feature;
-  var isTransitioning = false;
+  const Engine = window.DotMatrixEngine;
+  if (!Engine) return;
+
+  const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let isTransitioning = false;
+  let currentSlug = document.body.dataset.feature || "log";
+  let autoStart = performance.now();
+  let isManualScrub = false;
+  let manualP = 0.78;
+  let sceneOpts = { variant: "flash", dayMode: "weekday" };
+
+  function getControls() {
+    return {
+      canvas: document.getElementById("feature-canvas"),
+      islandDot: document.querySelector(".island-dot"),
+      islandLabel: document.querySelector(".island-label"),
+      scrub: document.getElementById("fp-scrub"),
+      replayBtn: document.getElementById("fp-replay"),
+      variantWrap: document.getElementById("fp-variants")
+    };
+  }
+
+  function renderVariantButtons() {
+    const { variantWrap } = getControls();
+    if (!variantWrap) return;
+
+    if (currentSlug === "log") {
+      variantWrap.innerHTML = [
+        { k: "flash", label: "Flash" },
+        { k: "send", label: "Send" },
+        { k: "project", label: "Project" }
+      ]
+        .map(
+          (v) =>
+            `<button type="button" class="fp-pill-btn${sceneOpts.variant === v.k ? " is-active" : ""}" data-variant="${v.k}">${v.label}</button>`
+        )
+        .join("");
+      variantWrap.querySelectorAll("button").forEach((b) => {
+        b.onclick = () => {
+          sceneOpts.variant = b.dataset.variant;
+          renderVariantButtons();
+        };
+      });
+    } else if (currentSlug === "overall") {
+      variantWrap.innerHTML = [
+        { k: "weekday", label: "Weekdays" },
+        { k: "weekend", label: "Weekends" }
+      ]
+        .map(
+          (v) =>
+            `<button type="button" class="fp-pill-btn${sceneOpts.dayMode === v.k ? " is-active" : ""}" data-day="${v.k}">${v.label}</button>`
+        )
+        .join("");
+      variantWrap.querySelectorAll("button").forEach((b) => {
+        b.onclick = () => {
+          sceneOpts.dayMode = b.dataset.day;
+          renderVariantButtons();
+        };
+      });
+    } else {
+      variantWrap.innerHTML = "";
+    }
+  }
+
+  function bindInteractiveControls() {
+    const { scrub, replayBtn } = getControls();
+    if (scrub) {
+      scrub.oninput = () => {
+        isManualScrub = true;
+        manualP = Number(scrub.value) / 100;
+      };
+    }
+    if (replayBtn) {
+      replayBtn.onclick = () => {
+        isManualScrub = false;
+        autoStart = performance.now();
+      };
+    }
+    renderVariantButtons();
+  }
+
+  function loop(nowMs) {
+    const { canvas, islandDot, islandLabel, scrub } = getControls();
+    if (canvas) {
+      let p = manualP;
+      if (!isManualScrub) {
+        if (mqReduce.matches) {
+          p = 0.78;
+        } else {
+          const cycle = ((nowMs - autoStart) % 4200) / 4200;
+          const t = cycle < 0.76 ? cycle / 0.76 : 1;
+          p = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+        if (scrub) scrub.value = String(Math.round(p * 100));
+      }
+
+      const fit = Engine.syncCanvasSize(canvas);
+      if (fit) {
+        Engine.renderScene(currentSlug, fit.ctx, fit.w, fit.h, p, mqReduce.matches ? 0 : nowMs / 1000, sceneOpts);
+      }
+      const meta = Engine.getIslandMeta(currentSlug, p);
+      if (islandDot) islandDot.style.backgroundColor = meta.color;
+      if (islandLabel) islandLabel.textContent = meta.label;
+    }
+    requestAnimationFrame(loop);
+  }
 
   function handleFeatureNavigation(targetUrl) {
     if (isTransitioning) return;
     isTransitioning = true;
 
-    // Fetch next page in background
     fetch(targetUrl)
-      .then(function (res) { return res.text(); })
-      .then(function (htmlText) {
-        var parser = new DOMParser();
-        var newDoc = parser.parseFromString(htmlText, 'text/html');
+      .then((res) => res.text())
+      .then((htmlText) => {
+        const parser = new DOMParser();
+        const newDoc = parser.parseFromString(htmlText, "text/html");
+        const newBody = newDoc.querySelector(".fp-body");
+        const newSlug = newDoc.body.dataset.feature;
+        const newTitle = newDoc.title;
+        const newPillNav = newDoc.querySelector(".fp-more nav");
 
-        var newBody = newDoc.querySelector('.fp-body');
-        var newVideo = newDoc.querySelector('#v');
-        var newSlug = newDoc.body.dataset.feature;
-        var newTitle = newDoc.title;
-        var newPillNav = newDoc.querySelector('.fp-more nav');
-
-        if (!newBody || !newVideo) {
+        if (!newBody || !newSlug) {
           window.location.href = targetUrl;
           return;
         }
 
-        // 1. Apple text blur & rise out
-        var currentBody = document.querySelector('.fp-body');
-        currentBody.classList.remove('fp-animate-in');
-        currentBody.classList.add('fp-animate-out');
+        const currentBody = document.querySelector(".fp-body");
+        currentBody.classList.remove("fp-animate-in");
+        currentBody.classList.add("fp-animate-out");
 
-        // 2. Video crossfade: create incoming video layer
-        var screenContainer = document.querySelector('.fp-screen-container');
-        var oldVideo = document.querySelector('#v');
-
-        var nextVideo = document.createElement('video');
-        nextVideo.className = 'clip is-entering';
-        nextVideo.muted = true;
-        nextVideo.loop = true;
-        nextVideo.playsInline = true;
-        nextVideo.autoplay = true;
-        nextVideo.preload = 'auto';
-        nextVideo.poster = newVideo.poster;
-        nextVideo.setAttribute('tabindex', '-1');
-        nextVideo.setAttribute('aria-hidden', 'true');
-        nextVideo.setAttribute('disablepictureinpicture', '');
-        nextVideo.style.opacity = '0';
-
-        var source = document.createElement('source');
-        source.src = newVideo.querySelector('source').src;
-        source.type = 'video/mp4';
-        nextVideo.appendChild(source);
-
-        screenContainer.appendChild(nextVideo);
-
-        // Force browser layout pass before triggering crossfade
-        void nextVideo.offsetWidth;
-
-        oldVideo.classList.add('is-leaving');
-        nextVideo.style.opacity = '1';
-
-        // 3. Swap text after exit animation completes
-        setTimeout(function () {
+        setTimeout(() => {
           currentBody.innerHTML = newBody.innerHTML;
-          currentBody.classList.remove('fp-animate-out');
-          currentBody.classList.add('fp-animate-in');
+          currentBody.classList.remove("fp-animate-out");
+          currentBody.classList.add("fp-animate-in");
 
-          // Update active pills
           if (newPillNav) {
-            var currentNav = document.querySelector('.fp-more nav');
+            const currentNav = document.querySelector(".fp-more nav");
             if (currentNav) currentNav.innerHTML = newPillNav.innerHTML;
           }
 
-          // Clean up old video
-          if (oldVideo && oldVideo.parentNode) {
-            oldVideo.parentNode.removeChild(oldVideo);
-          }
-          nextVideo.id = 'v';
-          nextVideo.className = 'clip is-active';
+          currentSlug = newSlug;
+          document.body.dataset.feature = newSlug;
+          isManualScrub = false;
+          autoStart = performance.now();
+          renderVariantButtons();
 
-          // Update browser history and metadata
           history.pushState({ slug: newSlug }, newTitle, targetUrl);
           document.title = newTitle;
-          document.body.dataset.feature = newSlug;
 
-          // Rebind buttons
           bindNavLinks();
           isTransitioning = false;
-        }, 360);
+        }, 280);
       })
-      .catch(function () {
+      .catch(() => {
         window.location.href = targetUrl;
       });
   }
 
   function bindNavLinks() {
-    // Intercept Next/Prev buttons and bottom pill nav
-    var links = document.querySelectorAll('.fp-nav a, .fp-more a');
-    links.forEach(function (link) {
-      // Don't intercept exit links back to index.html
-      var href = link.getAttribute('href') || '';
-      if (!href || href.indexOf('index.html') !== -1 || href.startsWith('#')) return;
+    const links = document.querySelectorAll(".fp-nav a, .fp-more a");
+    links.forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      if (!href || href.indexOf("index.html") !== -1 || href.startsWith("#")) return;
 
-      link.onclick = function (e) {
+      link.onclick = (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         handleFeatureNavigation(href);
@@ -112,19 +173,11 @@
     });
   }
 
-  // Handle browser back/forward buttons smoothly
-  window.addEventListener('popstate', function () {
+  window.addEventListener("popstate", () => {
     window.location.reload();
   });
 
-  // Reduced motion preference check
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var v = document.getElementById('v');
-    if (v) {
-      v.removeAttribute('autoplay');
-      v.pause();
-    }
-  } else {
-    bindNavLinks();
-  }
+  bindInteractiveControls();
+  if (!mqReduce.matches) bindNavLinks();
+  requestAnimationFrame(loop);
 })();

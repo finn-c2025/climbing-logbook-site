@@ -1,3 +1,52 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Accessibility – Climbing Logbook</title><meta name="robots" content="index,follow"><link rel="stylesheet" href="styles.css"><style>.doc{max-width:42rem;margin:0 auto;padding:110px 22px 60px;line-height:1.6;color:var(--text2)}.doc h1{font-weight:400;font-size:2.4rem;letter-spacing:-.04em;color:var(--text);margin-bottom:1rem}.doc h2{font-weight:500;font-size:1.1rem;color:var(--text);margin:1.8rem 0 .5rem}.doc a{color:var(--accent)}.doc ul{padding-left:1.2rem}</style></head><body><header class="nav"><a class="brand" href="index.html" style="pointer-events:auto;text-decoration:none"><i class="dot"></i>Climbing Logbook</a></header><main class="doc"><h1>Accessibility</h1><p>We want this site to work for everyone. It aims to meet WCAG 2.2 level AA.</p>
-<ul><li>Works with keyboard and screen readers; all content is real text.</li><li>Respects your device's "reduce motion" setting: the pinned animation is replaced by a simple scrolling layout.</li><li>Adapts to phones and tablets and to zoomed text.</li></ul>
-<p>The animated phone mock-up is decorative; the same information is in the written feature cards. If you find a problem, email [YOUR EMAIL ADDRESS] and we will try to fix it.</p><p style="margin-top:2rem"><a href="index.html">← Back to home</a></p></main></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility – Climbing Logbook</title>
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#F7FAFB">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">
+    <span class="dot-glyph" aria-hidden="true"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i></span>
+    Climbing Logbook
+  </a>
+  <div class="nav-links">
+    <a href="index.html#features">Features</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="support.html">Support</a>
+  </div>
+</header>
+
+<main class="doc">
+  <p class="eyebrow">Accessibility</p>
+  <h1>Accessibility Statement</h1>
+  <p class="updated">Last updated: 13 December 2026</p>
+
+  <p>We want this website to work cleanly for everyone and aim to meet WCAG 2.2 Level AA.</p>
+  <ul>
+    <li>Full keyboard navigation with visible focus rings and a skip-to-content link.</li>
+    <li>All feature descriptions, steps, pricing, and legal text are real semantic HTML — the dot-matrix canvas animations are decorative visual companions.</li>
+    <li>Respects your device's <code>prefers-reduced-motion</code> setting by replacing pinned scroll-jacking with a static keyframe layout.</li>
+    <li>High-contrast light mineral palette (<code>#0E2229</code> ink on <code>#F7FAFB</code>) and responsive layout for mobile and zoomed text.</li>
+  </ul>
+
+  <p>If you spot an accessibility issue, email <a href="mailto:finniancooper@gmail.com">finniancooper@gmail.com</a> and we will fix it.</p>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Legal and Support">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="support.html">Support</a>
+    <a href="legal.html">Legal Notice</a>
+    <a href="accessibility.html">Accessibility</a>
+  </nav>
+  <p>© 2026 Climbing Logbook (Finn Cooper, United Kingdom). Apple, iPhone, iOS and App Store are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

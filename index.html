@@ -4,109 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Climbing Logbook – Track sessions. Keep the signal.</title>
-<meta name="description" content="Climbing Logbook is a calm, fast way to log boulder sessions, grades and how your body feels. Coming soon for iPhone.">
-<meta name="theme-color" content="#030304">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="Climbing Logbook is a light, dot-matrix bouldering logbook for iPhone (iOS 26+). Log climbs in seconds, track projects, review alpine progression, and train with an AI Coach.">
+<meta name="theme-color" content="#F7FAFB">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="feature.css">
 </head>
 <body>
 <a class="skip" href="#features">Skip to features</a>
+
 <header class="nav">
-  <span class="brand"><i class="dot"></i>Climbing Logbook</span>
-  <span class="soon">Coming soon to iPhone</span>
+  <a class="brand" href="index.html">
+    <span class="dot-glyph" aria-hidden="true"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i></span>
+    Climbing Logbook
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pro">Climbing Pro</a>
+    <a href="support.html">Support</a>
+    <span class="soon">iOS 26 · Coming Soon</span>
+  </div>
 </header>
 
 <main>
-<section id="features" class="story" aria-label="Climbing Logbook feature walkthrough">
+<section id="features" class="story" aria-label="Climbing Logbook interactive feature walkthrough">
   <div class="stage">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="glow" aria-hidden="true"></div>
 
     <div class="intro">
-      <p class="eyebrow">Climbing Logbook</p>
-      <h1>Finding<br>your rhythm.</h1>
+      <p class="eyebrow">
+        <span class="dot-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i></span>
+        Climbing Logbook
+      </p>
+      <h1>Finding <br>your rhythm.</h1>
       <p class="sub">Track sessions. Keep the signal.</p>
+      <p class="intro-cta">Scroll to play the dot-matrix tour</p>
     </div>
 
-    <div class="phone-wrap">
-      <div class="phone" role="img" aria-label="Climbing Logbook app shown inside an iPhone-style frame. The features are described in the text beside it.">
+    <div class="device-wrap">
+      <div class="device" role="img" aria-label="Interactive dot-matrix preview of Climbing Logbook on iPhone">
         <div class="bezel">
           <div class="screen">
-            <div class="island" aria-hidden="true"></div>
-            <video class="clip is-active" muted playsinline preload="auto" poster="clip1.jpg" data-dur="7" tabindex="-1" aria-hidden="true" disablepictureinpicture><source src="clip1.mp4" type="video/mp4"></video>
-            <video class="clip" muted playsinline preload="auto" poster="clip2.jpg" data-dur="2" tabindex="-1" aria-hidden="true" disablepictureinpicture><source src="clip2.mp4" type="video/mp4"></video>
-            <video class="clip" muted playsinline preload="metadata" poster="clip3.jpg" data-dur="2" tabindex="-1" aria-hidden="true" disablepictureinpicture><source src="clip3.mp4" type="video/mp4"></video>
-            <video class="clip" muted playsinline preload="metadata" poster="clip4.jpg" data-dur="5" tabindex="-1" aria-hidden="true" disablepictureinpicture><source src="clip4.mp4" type="video/mp4"></video>
-            <video class="clip" muted playsinline preload="metadata" poster="clip5.jpg" data-dur="3" tabindex="-1" aria-hidden="true" disablepictureinpicture><source src="clip5.mp4" type="video/mp4"></video>
-            <video class="clip" muted playsinline preload="metadata" poster="clip-mountains.jpg" data-dur="7" tabindex="-1" aria-hidden="true" disablepictureinpicture><source src="clip-mountains.mp4" type="video/mp4"></video>
-            <video class="clip" muted playsinline preload="metadata" poster="clip-overall.jpg" data-dur="5" tabindex="-1" aria-hidden="true" disablepictureinpicture><source src="clip-overall.mp4" type="video/mp4"></video>
+            <div class="island-live" aria-hidden="true">
+              <span class="island-dot"></span>
+              <span class="island-label">V4 · 3</span>
+            </div>
+            <canvas id="stage-canvas" aria-hidden="true"></canvas>
           </div>
         </div>
-        <i class="btn b1" aria-hidden="true"></i><i class="btn b2" aria-hidden="true"></i><i class="btn b3" aria-hidden="true"></i><i class="btn b4" aria-hidden="true"></i>
+        <i class="btn-hw b1" aria-hidden="true"></i>
+        <i class="btn-hw b2" aria-hidden="true"></i>
+        <i class="btn-hw b3" aria-hidden="true"></i>
+        <i class="btn-hw b4" aria-hidden="true"></i>
       </div>
     </div>
 
     <ol class="cards">
-      <li class="card" data-step="1">
-        <p class="eyebrow">01 / 07 · Log</p>
+      <li class="card" data-step="1" data-scene="log">
+        <p class="eyebrow">01 / 08 · Log</p>
         <h2>Log a climb in seconds.</h2>
-        <p>Pick the grade, add how it felt and save. One calm flow with no clutter.</p>
-        <a class="btn-more" href="log.html">Explore this feature <span aria-hidden="true">→</span></a>
+        <p>Pick V-Scale or Font, tap Flash, Send or Project, and watch your session trail grow dot by dot without breaking your flow.</p>
+        <a class="btn-more" href="log.html">Explore Log <span aria-hidden="true">→</span></a>
       </li>
-      <li class="card" data-step="2">
-        <p class="eyebrow">02 / 07 · Review</p>
-        <h2>Review your session.</h2>
-        <p>See everything you climbed in one place the moment you finish.</p>
-        <a class="btn-more" href="review.html">Explore this feature <span aria-hidden="true">→</span></a>
+      <li class="card" data-step="2" data-scene="review">
+        <p class="eyebrow">02 / 08 · Review</p>
+        <h2>Instant session review.</h2>
+        <p>Finish a session and land straight on your dot-matrix breakdown: send rate ring, grade pyramid, and quick gym crowd tag.</p>
+        <a class="btn-more" href="review.html">Explore Review <span aria-hidden="true">→</span></a>
       </li>
-      <li class="card" data-step="3">
-        <p class="eyebrow">03 / 07 · Body</p>
+      <li class="card" data-step="3" data-scene="body">
+        <p class="eyebrow">03 / 08 · Body</p>
         <h2>Body measures.</h2>
-        <p>Track how your fingers, body and effort felt, so patterns show up over time.</p>
-        <a class="btn-more" href="body.html">Explore this feature <span aria-hidden="true">→</span></a>
+        <p>Score Exertion, Fingers and Body out of 10 so tendon fatigue and recovery trends show up before overload hits.</p>
+        <a class="btn-more" href="body.html">Explore Body <span aria-hidden="true">→</span></a>
       </li>
-      <li class="card" data-step="4">
-        <p class="eyebrow">04 / 07 · Projects</p>
-        <h2>Keep your projects.</h2>
-        <p>Keep the climbs you're working on together and watch the attempts add up.</p>
-        <a class="btn-more" href="projects.html">Explore this feature <span aria-hidden="true">→</span></a>
+      <li class="card" data-step="4" data-scene="projects">
+        <p class="eyebrow">04 / 08 · Projects</p>
+        <h2>Project Blueprints.</h2>
+        <p>Map climbs move by move, mark your high point on every burn, and top out with a dot-matrix celebration.</p>
+        <a class="btn-more" href="projects.html">Explore Projects <span aria-hidden="true">→</span></a>
       </li>
-      <li class="card" data-step="5">
-        <p class="eyebrow">05 / 07 · Style</p>
-        <h2>Know your style.</h2>
-        <p>A style radar shows how you climb at a glance.</p>
-        <a class="btn-more" href="style.html">Explore this feature <span aria-hidden="true">→</span></a>
+      <li class="card" data-step="5" data-scene="style">
+        <p class="eyebrow">05 / 08 · Style <span class="pro-tag">PRO</span></p>
+        <h2>Know your style radar.</h2>
+        <p>Your logged wall angles and hold notes shape a living dot-matrix radar inside the Lab so strengths and gaps stand out fast.</p>
+        <a class="btn-more" href="style.html">Explore Style <span aria-hidden="true">→</span></a>
       </li>
-      <li class="card" data-step="6">
-        <p class="eyebrow">06 / 07 · Archive</p>
-        <h2>Mountain range & history.</h2>
-        <p>Every session becomes a peak. Scrub your progression skyline and see the numbers that matter.</p>
-        <a class="btn-more" href="archive.html">Explore this feature <span aria-hidden="true">→</span></a>
+      <li class="card" data-step="6" data-scene="archive">
+        <p class="eyebrow">06 / 08 · Archive</p>
+        <h2>Mountain range &amp; history.</h2>
+        <p>Every session rises as a natural dot-matrix peak. Scrub the skyline horizontally and dive straight into any climb.</p>
+        <a class="btn-more" href="archive.html">Explore Archive <span aria-hidden="true">→</span></a>
       </li>
-      <li class="card" data-step="7">
-        <p class="eyebrow">07 / 07 · Overall</p>
-        <h2>Overall stats.</h2>
-        <p>Hardest send, send rate and more, across everything you've logged.</p>
-        <a class="btn-more" href="overall.html">Explore this feature <span aria-hidden="true">→</span></a>
+      <li class="card" data-step="7" data-scene="coach">
+        <p class="eyebrow">07 / 08 · AI Coach <span class="pro-tag">PRO</span></p>
+        <h2>Session plans on tap.</h2>
+        <p>Set a focus like slab footwork or flashing more, generate a structured session plan, and get a post-session debrief.</p>
+        <a class="btn-more" href="coach.html">Explore AI Coach <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="card" data-step="8" data-scene="overall">
+        <p class="eyebrow">08 / 08 · Stats &amp; Widgets <span class="pro-tag">PRO</span></p>
+        <h2>Live gym timings &amp; widgets.</h2>
+        <p>Check weekday vs weekend gym busyness, track 30-day form, and keep your session alive on the Dynamic Island and Home Screen.</p>
+        <a class="btn-more" href="overall.html">Explore Stats &amp; Widgets <span aria-hidden="true">→</span></a>
       </li>
     </ol>
 
-    <p class="note">Screens shown are from a design preview.</p>
+    <div class="dot-rail" aria-label="Jump to feature">
+      <button type="button" aria-label="01 Log" aria-current="step"></button>
+      <button type="button" aria-label="02 Review"></button>
+      <button type="button" aria-label="03 Body"></button>
+      <button type="button" aria-label="04 Projects"></button>
+      <button type="button" aria-label="05 Style"></button>
+      <button type="button" aria-label="06 Archive"></button>
+      <button type="button" aria-label="07 AI Coach"></button>
+      <button type="button" aria-label="08 Stats and Widgets"></button>
+    </div>
+
+    <p class="note">Interactive dot-matrix previews built for iOS 26 Liquid Glass.</p>
     <div class="progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section id="pro" class="pro-section" aria-label="Free and Climbing Pro comparison">
+  <div class="pro-head">
+    <p class="eyebrow">Plans</p>
+    <h2>Everything you need to log, free. Upgrade for intelligence.</h2>
+    <p>Core logging, session reviews, project blueprints, mountain archive and Dynamic Island Live Activity are included free — no ads, ever.</p>
+  </div>
+  <div class="pro-grid">
+    <div class="glass-panel">
+      <p class="eyebrow">Free Forever</p>
+      <p class="plan-price">$0</p>
+      <p class="plan-sub">Complete offline-first bouldering logbook.</p>
+      <ul class="plan-list">
+        <li>Fast one-tap V-Scale &amp; Font logging</li>
+        <li>Instant dot-matrix session review &amp; body feel</li>
+        <li>Project Blueprints &amp; Move Sequences</li>
+        <li>Panoramic Mountain Range Archive</li>
+        <li>Ultra-compact Dynamic Island Live Activity</li>
+      </ul>
+    </div>
+    <div class="glass-panel is-pro">
+      <p class="eyebrow">Climbing Pro</p>
+      <p class="plan-price">$1.99<span style="font-size:1rem;font-weight:500;color:var(--ink-2)"> / month</span></p>
+      <p class="plan-sub">Or $14.99 / year (Save 37%) · Billed by Apple.</p>
+      <ul class="plan-list">
+        <li>AI Climbing Coach session plans &amp; debriefs</li>
+        <li>Interactive Dot-Matrix Home &amp; Lock Screen Widgets</li>
+        <li>Style Radar &amp; Climbing DNA in the Lab</li>
+        <li>Live Weekday &amp; Weekend Gym Timings</li>
+        <li>Private Cloud Sync across your sessions</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="outro">
   <p class="eyebrow">Climbing Logbook</p>
   <h2>Built by a climber, for climbers.</h2>
-  <p>Your logs stay yours. Coming soon to iPhone.</p>
+  <p>Calm on the mat, private by design, and built for iOS 26. Coming soon to the App Store.</p>
+  <a class="btn-more btn-accent" href="log.html">Start the interactive tour <span aria-hidden="true">→</span></a>
 </section>
 </main>
 
 <footer class="foot">
-  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="accessibility.html">Accessibility</a></nav>
-  <p>© 2026 Climbing Logbook. Apple, iPhone and iOS are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
+  <nav aria-label="Legal and Support">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="support.html">Support</a>
+    <a href="legal.html">Legal Notice</a>
+    <a href="accessibility.html">Accessibility</a>
+  </nav>
+  <p>© 2026 Climbing Logbook (Finn Cooper, United Kingdom). Apple, iPhone, iOS and App Store are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
 </footer>
+
+<script src="dotmatrix-scenes.js"></script>
 <script src="story.js"></script>
 </body>
 </html>
