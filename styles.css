@@ -325,20 +325,21 @@ a {
   flex-shrink: 0;
 }
 
-/* Specific floating canvas sizes */
-.w-dial { width: 220px; height: 210px; }
-.w-trail { width: 280px; height: 86px; }
-.w-ring { width: 196px; height: 196px; }
-.w-bars { width: 230px; height: 185px; }
-.w-meters { width: 320px; height: 196px; }
-.w-trend { width: 320px; height: 96px; }
-.w-route { width: 310px; height: 320px; }
-.w-radar { width: 310px; height: 300px; }
-.w-skyline { width: 340px; height: 190px; }
-.w-wave { width: 300px; height: 82px; }
-.w-plan { width: 300px; height: 175px; }
-.w-gym { width: 320px; height: 185px; }
-.w-widgets { width: 320px; height: 120px; }
+/* Specific exact-app dot-matrix canvas sizes */
+.w-home-wall { width: 260px; height: 170px; }
+.w-outcome { width: 240px; height: 162px; }
+.w-grade { width: 170px; height: 96px; }
+.w-live-strip { width: 260px; height: 34px; }
+.w-ring-app { width: 184px; height: 184px; }
+.w-meters { width: 310px; height: 186px; }
+.w-energy-wave { width: 290px; height: 110px; }
+.w-project-route { width: 320px; height: 140px; }
+.w-wall-angle { width: 230px; height: 155px; }
+.w-radar-app { width: 280px; height: 280px; }
+.w-basecamp { width: 320px; height: 164px; }
+.w-coach-glyph { width: 144px; height: 144px; }
+.w-gym-app { width: 310px; height: 176px; }
+.w-ascent-graph { width: 290px; height: 84px; }
 
 /* Cards */
 .cards {
@@ -809,8 +810,8 @@ a {
   .pro-grid {
     grid-template-columns: 1fr;
   }
-  .w-meters, .w-trend, .w-route, .w-radar, .w-skyline, .w-wave, .w-plan, .w-gym, .w-widgets {
-    width: min(100%, 300px);
+  .w-meters, .w-energy-wave, .w-project-route, .w-radar-app, .w-basecamp, .w-gym-app, .w-ascent-graph {
+    width: min(100%, 290px);
   }
 }
 

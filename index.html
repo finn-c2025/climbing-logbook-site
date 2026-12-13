@@ -42,28 +42,33 @@
     </div>
 
     <div class="constellations" aria-hidden="true">
-      <!-- 01 · Log -->
+      <!-- 01 · Log: Exact DotMatrixText grade + DotMatrixScene.outcome + LiveOutcomeDotStrip -->
       <div class="constellation" data-scene="log">
         <div class="float-el float-pill is-dark">
           <span class="live-dot" data-live-dot></span>
           <span data-live="island">V4 · 3</span>
         </div>
-        <div class="float-el float-card">
-          <canvas class="w-dial" data-widget="log-dial"></canvas>
+        <div class="float-el float-row">
+          <div class="float-open">
+            <canvas class="w-grade" data-widget="app-grade"></canvas>
+          </div>
+          <div class="float-open">
+            <canvas class="w-outcome" data-widget="app-outcome"></canvas>
+          </div>
         </div>
-        <div class="float-el float-card">
-          <canvas class="w-trail" data-widget="log-trail"></canvas>
+        <div class="float-el float-pill">
+          <canvas class="w-live-strip" data-widget="app-live-strip"></canvas>
         </div>
       </div>
 
-      <!-- 02 · Review -->
+      <!-- 02 · Review: Exact DotMatrixRing + DotMatrixScene.homeWall -->
       <div class="constellation" data-scene="review">
         <div class="float-el float-row">
-          <div class="float-card">
-            <canvas class="w-ring" data-widget="review-ring"></canvas>
+          <div class="float-open">
+            <canvas class="w-ring-app" data-widget="app-ring"></canvas>
           </div>
-          <div class="float-card">
-            <canvas class="w-bars" data-widget="review-bars"></canvas>
+          <div class="float-open">
+            <canvas class="w-home-wall" data-widget="app-home-wall"></canvas>
           </div>
         </div>
         <div class="float-el float-pill">
@@ -72,42 +77,45 @@
         </div>
       </div>
 
-      <!-- 03 · Body -->
+      <!-- 03 · Body: Exact DotMatrixMeter (10-dot LEDs) + DotMatrixScene.energyWave -->
       <div class="constellation" data-scene="body">
         <div class="float-el float-card">
-          <canvas class="w-meters" data-widget="body-meters"></canvas>
+          <canvas class="w-meters" data-widget="app-meters"></canvas>
         </div>
-        <div class="float-el float-card">
-          <canvas class="w-trend" data-widget="body-trend"></canvas>
+        <div class="float-el float-open">
+          <canvas class="w-energy-wave" data-widget="app-energy-wave"></canvas>
         </div>
       </div>
 
-      <!-- 04 · Projects -->
+      <!-- 04 · Projects: Exact DotMatrixScene.projectRoute + DotMatrixScene.wallAngle -->
       <div class="constellation" data-scene="projects">
         <div class="float-el float-open">
-          <canvas class="w-route" data-widget="project-route"></canvas>
+          <canvas class="w-wall-angle" data-widget="app-wall-angle"></canvas>
+        </div>
+        <div class="float-el float-open">
+          <canvas class="w-project-route" data-widget="app-project-route"></canvas>
         </div>
         <div class="float-el float-pill">
           <span class="live-dot" style="background: var(--project)"></span>
-          <span data-live="highpoint">HIGH POINT 9/12</span>
+          <span data-live="highpoint">HIGH POINT 8/10</span>
         </div>
       </div>
 
-      <!-- 05 · Style -->
+      <!-- 05 · Style: Exact 23x23 DotMatrixStyleRadarView -->
       <div class="constellation" data-scene="style">
         <div class="float-el float-open">
-          <canvas class="w-radar" data-widget="style-radar"></canvas>
+          <canvas class="w-radar-app" data-widget="app-style-radar"></canvas>
         </div>
         <div class="float-el float-pill">
           <span class="live-dot" style="background: var(--accent)"></span>
-          <span>CLIMBING DNA · BALANCED CRIMP</span>
+          <span>CLIMBING DNA · 23×23 MATRIX</span>
         </div>
       </div>
 
-      <!-- 06 · Archive -->
+      <!-- 06 · Archive: Exact DotMatrixScene.basecampMountain -->
       <div class="constellation" data-scene="archive">
-        <div class="float-el float-card">
-          <canvas class="w-skyline" data-widget="archive-skyline"></canvas>
+        <div class="float-el float-open">
+          <canvas class="w-basecamp" data-widget="app-basecamp"></canvas>
         </div>
         <div class="float-el float-pill">
           <span class="live-dot" style="background: var(--flash)"></span>
@@ -115,13 +123,13 @@
         </div>
       </div>
 
-      <!-- 07 · AI Coach -->
+      <!-- 07 · AI Coach: Exact 7x7 DotMatrixGlyph + DotMatrixScene.energyWave -->
       <div class="constellation" data-scene="coach">
         <div class="float-el float-open">
-          <canvas class="w-wave" data-widget="coach-wave"></canvas>
+          <canvas class="w-coach-glyph" data-widget="app-coach-glyph"></canvas>
         </div>
-        <div class="float-el float-card">
-          <canvas class="w-plan" data-widget="coach-plan"></canvas>
+        <div class="float-el float-open">
+          <canvas class="w-energy-wave" data-widget="app-energy-wave"></canvas>
         </div>
         <div class="float-el float-pill is-dark">
           <span class="live-dot"></span>
@@ -129,17 +137,17 @@
         </div>
       </div>
 
-      <!-- 08 · Stats & Widgets -->
+      <!-- 08 · Stats & Widgets: Exact 17x8 GymBusynessChartView + 5x18 ExpandedDotAscentGraph -->
       <div class="constellation" data-scene="overall">
         <div class="float-el float-pill">
           <span class="live-dot" style="background: var(--send)"></span>
           <span data-live="stat">V7 · 84% SEND</span>
         </div>
         <div class="float-el float-card">
-          <canvas class="w-gym" data-widget="overall-gym"></canvas>
+          <canvas class="w-gym-app" data-widget="app-gym-busyness"></canvas>
         </div>
-        <div class="float-el float-card">
-          <canvas class="w-widgets" data-widget="overall-widgets"></canvas>
+        <div class="float-el float-pill is-dark">
+          <canvas class="w-ascent-graph" data-widget="app-ascent-graph"></canvas>
         </div>
       </div>
     </div>

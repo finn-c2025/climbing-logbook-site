@@ -23,7 +23,7 @@
   let autoStart = performance.now();
   let isManualScrub = false;
   let manualP = 0.80;
-  let sceneOpts = { variant: "flash", dayMode: "weekday" };
+  let sceneOpts = { variant: "flash", angle: "overhang", dayMode: "weekday" };
 
   function getControls() {
     return {
@@ -42,7 +42,8 @@
     if (currentSlug === "log") {
       variantWrap.innerHTML = [
         { k: "flash", label: "Flash" },
-        { k: "send", label: "Send" },
+        { k: "sent", label: "Sent" },
+        { k: "attempt", label: "Attempt" },
         { k: "project", label: "Project" }
       ]
         .map(
@@ -53,6 +54,24 @@
       variantWrap.querySelectorAll("button").forEach((b) => {
         b.onclick = () => {
           sceneOpts.variant = b.dataset.variant;
+          renderVariantButtons();
+        };
+      });
+    } else if (currentSlug === "projects") {
+      variantWrap.innerHTML = [
+        { k: "slab", label: "Slab" },
+        { k: "vertical", label: "Vertical" },
+        { k: "overhang", label: "Overhang" },
+        { k: "roof", label: "Roof" }
+      ]
+        .map(
+          (v) =>
+            `<button type="button" class="fp-pill-btn${sceneOpts.angle === v.k ? " is-active" : ""}" data-angle="${v.k}">${v.label}</button>`
+        )
+        .join("");
+      variantWrap.querySelectorAll("button").forEach((b) => {
+        b.onclick = () => {
+          sceneOpts.angle = b.dataset.angle;
           renderVariantButtons();
         };
       });
