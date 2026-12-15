@@ -26,47 +26,35 @@
 <main class="doc">
   <p class="eyebrow">Privacy Policy</p>
   <h1>Your climbing data stays yours.</h1>
-  <p class="updated">Last updated: 13 December 2026</p>
+  <p class="updated">Last updated: 15 December 2026</p>
 
   <div class="doc-callout">
-    <p><strong>Data Controller:</strong> Finn Cooper (Climbing Logbook), United Kingdom. Contact: <a href="mailto:finniancooper@gmail.com">finniancooper@gmail.com</a>.</p>
+    <p><strong>Privacy-First by Design:</strong> Climbing Logbook requires <strong>no account</strong> and collects <strong>no personal data</strong>. Contact: Finn Cooper, United Kingdom · <a href="mailto:finniancooper@gmail.com">finniancooper@gmail.com</a>.</p>
   </div>
 
   <h2>1. This Promotional Website</h2>
   <p>This website sets no cookies, uses no analytics or advertising trackers, and loads no third-party fonts or external scripts. Like any static host, GitHub Pages may record standard server access logs (such as IP address and browser user-agent) for security and delivery; we do not build profiles from those logs.</p>
 
-  <h2>2. Data Stored Locally on Your iPhone</h2>
-  <p>By default, Climbing Logbook stores your sessions, logged climbs, grades, wall angles, body feel scores, project move sequences, and beta notes locally on your device. <strong>Beta photos you take or attach to a project remain strictly on your device</strong> and are never uploaded to our servers or Cloud Firestore.</p>
+  <h2>2. Zero Accounts &amp; Local Storage on Your iPhone</h2>
+  <p>Climbing Logbook does not ask for your email, password, or profile. Your sessions, logged climbs, grades, wall angles, body feel scores, project move sequences, beta notes, optional callsign, and <strong>beta photos remain strictly on your device</strong>. Uninstalling the app removes all local data from your iPhone.</p>
 
-  <h2>3. Account &amp; Authentication (Firebase Auth)</h2>
-  <p>You can sign in optionally with <strong>Sign in with Apple</strong> or <strong>Email &amp; Password</strong>, or use an anonymous Firebase session ID for app features. Powered by Google Firebase Authentication (Google LLC), this processes your Firebase User ID (UID), email address (if you choose to sign in with email or share it via Apple), and your chosen callsign/username.</p>
+  <h2>3. AI Climbing Coach (Climbing Pro — Transient Processing)</h2>
+  <p>AI Coach session plans and post-session debriefs only run when you explicitly tap to generate one. Requests travel over HTTPS to our Cloud Function proxy and send only anonymous numeric climbing metrics (grades, send rates, body averages, and any session focus text you enter) to Google Gemini to return your plan. No names, emails, photos, or coordinates are sent or stored.</p>
 
-  <h2>4. Cloud Sync (Climbing Pro — Cloud Firestore)</h2>
-  <p>If you subscribe to Climbing Pro and sign in, your session metadata, climb logs, grades, feel ratings, and project sequences (excluding photos) are synced to owner-isolated documents in Google Cloud Firestore (<code>/users/{uid}/sessions</code>) so you can back up and restore your logbook. Free-tier users' session logs remain local on-device.</p>
+  <h2>4. Anonymous Community Gym Busyness</h2>
+  <p>When you optionally tap Quiet, Moderate, or Busy at the end of a session, the app increments an anonymous hourly aggregate counter for that gym and day type (Weekday/Weekend). No personal identifier, name, or climb data is attached to gym busyness counts.</p>
 
-  <h2>5. AI Climbing Coach (Climbing Pro — Google Gemini)</h2>
-  <p>AI Coach session plans and post-session debriefs only run when you explicitly tap to generate one. Requests travel over HTTPS to our Firebase Cloud Function proxy, verified with your Firebase Auth ID token, and send only your recent climbing summary (grades, send rates, body averages, and any session focus text you enter) to Google Gemini. We never sell your data or use it for advertising.</p>
-
-  <h2>6. Anonymous Community Gym Busyness</h2>
-  <p>When you optionally tap Quiet, Moderate, or Busy at the end of a session, the app increments an anonymous hourly aggregate counter for that gym and day type (Weekday/Weekend). No user ID, name, or personal climb data is attached to gym busyness counts.</p>
-
-  <h2>7. Optional Device Permissions</h2>
+  <h2>5. Optional Device Permissions</h2>
   <ul>
     <li><strong>Location (When In Use):</strong> Used solely when you open the nearby gym picker to find climbing gyms near you. Location is never tracked in the background and is never stored on our servers.</li>
     <li><strong>Camera &amp; Photo Library:</strong> Used only when you choose to add a beta photo to a project. Photos stay strictly on your iPhone.</li>
   </ul>
 
-  <h2>8. Subscriptions &amp; Payments</h2>
-  <p>Climbing Pro subscriptions ($1.99/month or $14.99/year, or local App Store currency equivalent) are processed entirely by Apple via StoreKit and the App Store. We never receive or store your payment card details.</p>
+  <h2>6. Subscriptions &amp; Apple ID Sync</h2>
+  <p>Climbing Pro subscriptions ($1.99/month or $14.99/year, or local App Store currency equivalent) are processed entirely by Apple via StoreKit 2 and automatically sync across your Apple devices via your Apple ID. We never receive or store your payment card details.</p>
 
-  <h2>9. Retention &amp; Deleting Your Account</h2>
-  <p>You can delete your account and cloud-synced data at any time directly inside the app via <strong>Settings → Account → Delete Account</strong>, which removes your Cloud Firestore session documents and your Firebase Auth account. You can also request erasure by emailing <a href="mailto:finniancooper@gmail.com">finniancooper@gmail.com</a>.</p>
-
-  <h2>10. Your UK GDPR Rights</h2>
-  <p>Under UK GDPR, you have the right to access, correct, export, restrict, object to, or erase your personal data. You also have the right to lodge a complaint with the UK Information Commissioner's Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
-
-  <h2>11. Children's Privacy</h2>
-  <p>In the United Kingdom, you must be at least 13 years old to create an account with online services without parental consent. If you believe a child under 13 has provided personal data without consent, please email <a href="mailto:finniancooper@gmail.com">finniancooper@gmail.com</a> and we will delete it promptly.</p>
+  <h2>7. Your UK GDPR Rights &amp; Contact</h2>
+  <p>Because Climbing Logbook does not collect or store personal data on our servers, you remain in full control of your data directly on your iPhone. Under UK GDPR, you also have the right to lodge a complaint with the UK Information Commissioner's Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>. For any privacy questions, email <a href="mailto:finniancooper@gmail.com">finniancooper@gmail.com</a>.</p>
 </main>
 
 <footer class="foot">
