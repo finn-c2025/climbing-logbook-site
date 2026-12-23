@@ -340,6 +340,7 @@ a {
 .w-coach-glyph { width: 144px; height: 144px; }
 .w-gym-app { width: 310px; height: 176px; }
 .w-ascent-graph { width: 290px; height: 84px; }
+.float-open canvas.w-receipt-app { width: 320px; height: 400px; }
 
 /* Cards */
 .cards {
@@ -812,6 +813,10 @@ a {
   }
   .w-meters, .w-energy-wave, .w-project-route, .w-radar-app, .w-basecamp, .w-gym-app, .w-ascent-graph {
     width: min(100%, 290px);
+  }
+  .float-open canvas.w-receipt-app {
+    width: 290px;
+    height: 366px;
   }
 }
 

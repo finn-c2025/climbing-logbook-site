@@ -770,6 +770,497 @@
     }
   }
 
+  function drawMiniMountainGlyph(ctx, cx, cy, pitch, color) {
+    const matrix = GLYPHS.mountain;
+    const rows = matrix.length;
+    const cols = matrix[0].length;
+    const ox = cx - ((cols - 1) * pitch) * 0.5;
+    const oy = cy - ((rows - 1) * pitch) * 0.5;
+    const r = pitch * 0.42;
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        if (matrix[row][col] === "#") {
+          const px = ox + col * pitch;
+          const py = oy + row * pitch;
+          ctx.moveTo(px + r, py);
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+        }
+      }
+    }
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function roundedRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  function drawCode128Barcode(ctx, x, y, w, h, seedStr, isCarbon) {
+    let seed = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) {
+      seed ^= seedStr.charCodeAt(i);
+      seed = Math.imul(seed, 16777619) >>> 0;
+    }
+    const nextBit = () => {
+      seed ^= seed << 13;
+      seed ^= seed >>> 17;
+      seed ^= seed << 5;
+      return (seed >>> 0) % 100;
+    };
+
+    const barColor = isCarbon ? "#16181A" : "#1A1A1A";
+    const stripBg = "#F2F0EA";
+    const padX = isCarbon ? 5 : 0;
+    const padY = isCarbon ? 4 : 0;
+
+    if (isCarbon) {
+      ctx.save();
+      ctx.fillStyle = stripBg;
+      roundedRectPath(ctx, x, y, w, h, 4);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const innerX = x + padX + 4;
+    const innerY = y + padY;
+    const innerW = w - (padX + 4) * 2;
+    const innerH = h - padY * 2;
+
+    // Build deterministic Code 128-style bar widths (start, body, stop guards)
+    const modules = [2, 1, 1, 2, 1, 2]; // start guard
+    let totalMod = 9;
+    while (totalMod < 82) {
+      const r = nextBit();
+      const bw = r < 46 ? 1 : r < 80 ? 2 : 3;
+      modules.push(bw);
+      totalMod += bw;
+    }
+    [2, 3, 1, 1, 1, 2].forEach((m) => {
+      modules.push(m);
+      totalMod += m;
+    });
+
+    const unit = innerW / totalMod;
+    let cx = innerX;
+    ctx.save();
+    ctx.fillStyle = barColor;
+    for (let i = 0; i < modules.length; i++) {
+      const mw = modules[i] * unit;
+      if (i % 2 === 0) {
+        ctx.fillRect(cx, innerY, Math.max(0.75, mw), innerH);
+      }
+      cx += mw;
+    }
+    ctx.restore();
+  }
+
+  function traceThermalReceiptPath(ctx, x, y, w, h, toothW = 10, toothH = 5) {
+    ctx.beginPath();
+    ctx.moveTo(x, y + toothH);
+
+    let cx = x;
+    while (cx < x + w) {
+      const mid = Math.min(cx + toothW * 0.5, x + w);
+      const end = Math.min(cx + toothW, x + w);
+      ctx.lineTo(mid, y);
+      ctx.lineTo(end, y + toothH);
+      cx += toothW;
+    }
+
+    ctx.lineTo(x + w, y + h - toothH);
+
+    cx = x + w;
+    while (cx > x) {
+      const mid = Math.max(cx - toothW * 0.5, x);
+      const end = Math.max(cx - toothW, x);
+      ctx.lineTo(mid, y + h);
+      ctx.lineTo(end, y + h - toothH);
+      cx -= toothW;
+    }
+
+    ctx.closePath();
+  }
+
+  function drawReceiptDashedRule(ctx, x1, x2, y, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3.5, 3.5]);
+    ctx.beginPath();
+    ctx.moveTo(x1, y);
+    ctx.lineTo(x2, y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawThermalPhotoBox(ctx, x, y, w, h, isCarbon, borderColor) {
+    ctx.save();
+    ctx.fillStyle = isCarbon ? "#212428" : "#E6E2D8";
+    ctx.fillRect(x, y, w, h);
+
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+
+    // Subtle monochrome halftone dither + overhang wall + climber silhouette
+    const ink = isCarbon ? "#F2F0EA" : "#1A1A1A";
+    const step = 4;
+    for (let py = y + 2; py < y + h; py += step) {
+      const yf = (py - y) / h;
+      for (let px = x + 2; px < x + w; px += step) {
+        const xf = (px - x) / w;
+        const wallEdge = 0.62 - yf * 0.34 + Math.sin(yf * 11) * 0.025;
+        let density = 0;
+        if (xf > wallEdge) {
+          density = 0.55 + (xf - wallEdge) * 0.7;
+          // Holds on the overhang
+          const holds = [
+            [0.64, 0.28], [0.57, 0.44], [0.50, 0.62], [0.43, 0.78], [0.68, 0.68]
+          ];
+          for (const [hx, hy] of holds) {
+            const d = Math.hypot(xf - hx, yf - hy);
+            if (d < 0.055) density = 0.96;
+          }
+        } else {
+          // Light gym backdrop texture
+          density = 0.10 + (1 - yf) * 0.12 + ((Math.sin(px * 0.37 + py * 0.21) * 0.5 + 0.5) * 0.08);
+        }
+
+        // Climber silhouette reaching toward high hold
+        const distHead = Math.hypot((xf - 0.37) * 1.6, yf - 0.30);
+        const distTorso = Math.hypot((xf - 0.39) * 1.9, (yf - 0.50) * 0.72);
+        if (distHead < 0.095 || distTorso < 0.115) {
+          density = 0.88;
+        }
+        // Limbs (arms & legs)
+        const nearLine = (ax, ay, bx, by, tol) => {
+          const dx = bx - ax, dy = by - ay;
+          const t = clamp(((xf - ax) * dx + (yf - ay) * dy) / (dx * dx + dy * dy));
+          return Math.hypot(xf - (ax + t * dx), yf - (ay + t * dy)) < tol;
+        };
+        if (
+          nearLine(0.39, 0.40, 0.57, 0.42, 0.032) ||
+          nearLine(0.39, 0.42, 0.63, 0.28, 0.030) ||
+          nearLine(0.39, 0.62, 0.50, 0.64, 0.034) ||
+          nearLine(0.37, 0.62, 0.43, 0.80, 0.034)
+        ) {
+          density = 0.84;
+        }
+
+        if (density > 0.12) {
+          const r = clamp(density, 0.1, 1) * 1.65;
+          ctx.fillStyle = ink;
+          ctx.globalAlpha = clamp(density * (isCarbon ? 0.82 : 0.78), 0.08, 0.92);
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 0.75;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    ctx.restore();
+  }
+
+  // Exact Thermal Receipt Printer Sheet (ShareCardRenderer.swift)
+  function renderAppReceiptPrinter(ctx, w, h, p, t, opts = {}) {
+    const isCarbon = opts.paper === "carbon";
+    const isClimb = opts.receiptMode === "climb";
+
+    const bg = isCarbon ? "#16181A" : "#F7F5EE";
+    const ink = isCarbon ? "#F2F0EA" : "#1A1A1A";
+    const inkSoft = isCarbon ? "rgba(242,240,234,0.58)" : "rgba(26,26,26,0.56)";
+    const dash = isCarbon ? "rgba(242,240,234,0.24)" : "rgba(26,26,26,0.28)";
+    const border = isCarbon ? "rgba(242,240,234,0.20)" : "rgba(26,26,26,0.14)";
+    const mono = 'ui-monospace, "SF Mono", Menlo, Monaco, monospace';
+
+    // 16-step tactile feed animation matching ShareCardSheet
+    const raw = clamp(p / 0.88);
+    const steps = 16;
+    const frac = (raw * steps) % 1;
+    const stepEase = 1 - Math.pow(1 - frac, 2);
+    const stepped = raw >= 1 ? 1 : (Math.floor(raw * steps) + stepEase) / steps;
+    const feed = lerp(0.06, 1.0, stepped);
+
+    // Printer slot head geometry (derived uniformly so proportions stay crisp at any canvas size)
+    const unit = Math.min(w / 320, h / 400);
+    const s = unit;
+    const headW = 300 * unit;
+    const headH = 26 * unit;
+    const headX = (w - headW) * 0.5;
+    const headY = 6 * unit;
+    const mouthW = headW * 0.92;
+    const mouthH = 6 * unit;
+    const mouthX = (w - mouthW) * 0.5;
+    const mouthY = headY + headH - 9 * unit;
+    const clipY = mouthY + mouthH * 0.5;
+
+    // Receipt paper geometry
+    const rw = 264 * unit;
+    const rx = (w - rw) * 0.5;
+    const rh = Math.min(h - clipY - 16 * unit, 356 * unit);
+    const ry = clipY - (1 - feed) * rh;
+
+    // Clipped Receipt Layer
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, clipY, w, h - clipY);
+    ctx.clip();
+
+    // Paper shape with drop shadow
+    ctx.save();
+    ctx.shadowColor = "rgba(14, 34, 41, 0.16)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 6;
+    traceThermalReceiptPath(ctx, rx, ry, rw, rh, 10 * s, 5 * s);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.restore();
+
+    traceThermalReceiptPath(ctx, rx, ry, rw, rh, 10 * s, 5 * s);
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 0.75;
+    ctx.stroke();
+
+    const padX = 18 * s;
+    const leftX = rx + padX;
+    const rightX = rx + rw - padX;
+    const centerX = rx + rw * 0.5;
+    const innerW = rw - padX * 2;
+    const f = (px) => Math.max(7, px * s);
+
+    if (!isClimb) {
+      // Session Thermal Receipt
+      drawMiniMountainGlyph(ctx, centerX, ry + rh * 0.068, 2.3 * s, ink);
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = ink;
+      ctx.font = `700 ${f(12.5)}px ${mono}`;
+      ctx.fillText("CLIMBING LOGBOOK", centerX, ry + rh * 0.125);
+
+      ctx.fillStyle = inkSoft;
+      ctx.font = `500 ${f(9)}px ${mono}`;
+      ctx.fillText("THE HANGOUT", centerX, ry + rh * 0.168);
+      ctx.font = `400 ${f(8.2)}px ${mono}`;
+      ctx.fillText("14 DEC · 18:10–19:42", centerX, ry + rh * 0.205);
+
+      drawReceiptDashedRule(ctx, leftX, rightX, ry + rh * 0.242, dash);
+
+      // Table Header
+      const cNo = leftX;
+      const cGrade = leftX + innerW * 0.15;
+      const cWall = leftX + innerW * 0.36;
+      ctx.textAlign = "left";
+      ctx.fillStyle = inkSoft;
+      ctx.font = `700 ${f(8)}px ${mono}`;
+      ctx.fillText("NO", cNo, ry + rh * 0.285);
+      ctx.fillText("GRADE", cGrade, ry + rh * 0.285);
+      ctx.fillText("WALL", cWall, ry + rh * 0.285);
+      ctx.textAlign = "right";
+      ctx.fillText("OUTCOME", rightX, ry + rh * 0.285);
+
+      const rows = [
+        ["01", "V3", "SLAB", "FLASH", true],
+        ["02", "V5", "OVERHANG", "SEND", false],
+        ["03", "V6", "ROOF", "FLASH", true],
+        ["04", "V7", "OVERHANG", "SEND", false],
+        ["05", "V7", "VERTICAL", "PROJ", false]
+      ];
+      rows.forEach(([no, grade, wall, outcome, bold], idx) => {
+        const yy = ry + rh * (0.335 + idx * 0.049);
+        ctx.textAlign = "left";
+        ctx.fillStyle = inkSoft;
+        ctx.font = `500 ${f(9.2)}px ${mono}`;
+        ctx.fillText(no, cNo, yy);
+        ctx.fillStyle = ink;
+        ctx.fillText(grade, cGrade, yy);
+        ctx.fillText(wall, cWall, yy);
+        ctx.textAlign = "right";
+        ctx.font = `${bold ? 700 : 500} ${f(9.2)}px ${mono}`;
+        ctx.fillText(outcome, rightX, yy);
+      });
+
+      drawReceiptDashedRule(ctx, leftX, rightX, ry + rh * 0.585, dash);
+
+      // Summary totals
+      ctx.textAlign = "left";
+      ctx.fillStyle = ink;
+      ctx.font = `700 ${f(10.5)}px ${mono}`;
+      ctx.fillText("PEAK GRADE", leftX, ry + rh * 0.635);
+      ctx.textAlign = "right";
+      ctx.font = `700 ${f(15.5)}px ${mono}`;
+      ctx.fillText("V7", rightX, ry + rh * 0.635);
+
+      const totals = [
+        ["SENDS", "4 / 5"],
+        ["FLASH RATE", "40%"],
+        ["WALL TIME", "1.5H"]
+      ];
+      totals.forEach(([lbl, val], idx) => {
+        const yy = ry + rh * (0.69 + idx * 0.042);
+        ctx.textAlign = "left";
+        ctx.fillStyle = inkSoft;
+        ctx.font = `500 ${f(8.8)}px ${mono}`;
+        ctx.fillText(lbl, leftX, yy);
+        ctx.textAlign = "right";
+        ctx.fillStyle = ink;
+        ctx.font = `600 ${f(9.2)}px ${mono}`;
+        ctx.fillText(val, rightX, yy);
+      });
+
+      drawReceiptDashedRule(ctx, leftX, rightX, ry + rh * 0.805, dash);
+
+      const bcH = Math.round(28 * s);
+      const bcY = ry + rh * 0.828;
+      drawCode128Barcode(ctx, leftX + 2, bcY, innerW - 4, bcH, "CLB-S-A4F9C10E", isCarbon);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = inkSoft;
+      ctx.font = `400 ${f(7.8)}px ${mono}`;
+      ctx.fillText("SESSION · 14 DEC", centerX, bcY + bcH + 12 * s);
+    } else {
+      // Individual Climb Ticket Stub
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.fillStyle = inkSoft;
+      ctx.font = `700 ${f(8.5)}px ${mono}`;
+      ctx.fillText("CLIMB TICKET", leftX, ry + rh * 0.068);
+      ctx.textAlign = "right";
+      ctx.fillStyle = ink;
+      ctx.fillText("NO. 04", rightX, ry + rh * 0.068);
+
+      drawReceiptDashedRule(ctx, leftX, rightX, ry + rh * 0.102, dash);
+
+      const photoY = ry + rh * 0.128;
+      const photoH = Math.round(62 * s);
+      drawThermalPhotoBox(ctx, leftX, photoY, innerW, photoH, isCarbon, border);
+
+      const ruleAfterPhoto = photoY + photoH + 10 * s;
+      drawReceiptDashedRule(ctx, leftX, rightX, ruleAfterPhoto, dash);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = ink;
+      ctx.font = `700 ${f(34)}px ${mono}`;
+      ctx.fillText("V7", centerX, ruleAfterPhoto + 28 * s);
+
+      ctx.font = `700 ${f(9.6)}px ${mono}`;
+      ctx.fillText("SEND · OVERHANG", centerX, ruleAfterPhoto + 52 * s);
+
+      ctx.fillStyle = inkSoft;
+      ctx.font = `400 ${f(8.4)}px ${mono}`;
+      ctx.fillText("2 TRIES · 19:14", centerX, ruleAfterPhoto + 67 * s);
+
+      drawReceiptDashedRule(ctx, leftX, rightX, ry + rh * 0.568, dash);
+
+      const meta = [
+        ["LOCATION", "THE HANGOUT"],
+        ["EXERTION", "8 / 10"],
+        ["FINGERS", "7 / 10"],
+        ["BODY", "8 / 10"]
+      ];
+      meta.forEach(([lbl, val], idx) => {
+        const yy = ry + rh * (0.616 + idx * 0.044);
+        ctx.textAlign = "left";
+        ctx.fillStyle = inkSoft;
+        ctx.font = `500 ${f(8.6)}px ${mono}`;
+        ctx.fillText(lbl, leftX, yy);
+        ctx.textAlign = "right";
+        ctx.fillStyle = ink;
+        ctx.font = `600 ${f(9)}px ${mono}`;
+        ctx.fillText(val, rightX, yy);
+      });
+
+      drawReceiptDashedRule(ctx, leftX, rightX, ry + rh * 0.805, dash);
+
+      const bcH = Math.round(25 * s);
+      const bcY = ry + rh * 0.828;
+      drawCode128Barcode(ctx, leftX + 4, bcY, innerW - 8, bcH, "CLB-C-7B2E901A", isCarbon);
+
+      const footY = bcY + bcH + 13 * s;
+      drawMiniMountainGlyph(ctx, centerX - 44 * s, footY, 1.45 * s, ink);
+      ctx.textAlign = "left";
+      ctx.fillStyle = inkSoft;
+      ctx.font = `700 ${f(7.6)}px ${mono}`;
+      ctx.fillText("CLIMBING LOGBOOK", centerX - 34 * s, footY + 0.5);
+    }
+
+    // Soft dark emergence shadow right beneath the printer mouth slit
+    const shadowGrad = ctx.createLinearGradient(0, clipY, 0, clipY + 12);
+    shadowGrad.addColorStop(0, "rgba(0, 0, 0, 0.22)");
+    shadowGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = shadowGrad;
+    ctx.fillRect(rx, clipY, rw, 12);
+
+    ctx.restore();
+
+    // Hardware Printer Slot Head (drawn ABOVE emerging receipt)
+    ctx.save();
+    ctx.shadowColor = "rgba(0, 0, 0, 0.24)";
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
+    const headGrad = ctx.createLinearGradient(0, headY, 0, headY + headH);
+    headGrad.addColorStop(0, "#292E33");
+    headGrad.addColorStop(1, "#171A1C");
+    roundedRectPath(ctx, headX, headY, headW, headH, 9);
+    ctx.fillStyle = headGrad;
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    roundedRectPath(ctx, headX, headY, headW, headH, 9);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+    ctx.lineWidth = 0.75;
+    ctx.stroke();
+
+    // Recessed paper mouth slit
+    roundedRectPath(ctx, mouthX, mouthY, mouthW, mouthH, mouthH * 0.5);
+    ctx.fillStyle = "rgba(0, 0, 0, 0.92)";
+    ctx.fill();
+
+    // Status LED dot
+    const ledX = headX + headW - 14;
+    const ledY = headY + 9;
+    const isPrinting = p > 0.02 && p < 0.88;
+    const isDone = p >= 0.88;
+    if (isPrinting || isDone) {
+      const pulse = isPrinting ? 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 14)) : 1.0;
+      ctx.save();
+      ctx.shadowColor = "rgba(60, 197, 174, 0.85)";
+      ctx.shadowBlur = isPrinting ? 6 : 4;
+      ctx.globalAlpha = pulse;
+      ctx.fillStyle = PALETTE.accentBright;
+      ctx.beginPath();
+      ctx.arc(ledX, ledY, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+      ctx.beginPath();
+      ctx.arc(ledX, ledY, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function renderWidget(kind, ctx, w, h, p, t, opts = {}) {
     ctx.clearRect(0, 0, w, h);
     const cp = clamp(p);
@@ -788,6 +1279,7 @@
       case "app-coach-glyph": renderAppCoachGlyph(ctx, w, h, cp); break;
       case "app-gym-busyness": renderAppGymBusyness(ctx, w, h, cp, t, opts); break;
       case "app-ascent-graph": renderAppAscentGraph(ctx, w, h, cp); break;
+      case "app-receipt-printer": renderAppReceiptPrinter(ctx, w, h, cp, t, opts); break;
       default: break;
     }
   }
@@ -809,6 +1301,14 @@
       case "archive": {
         const labels = ["V4 · 9 CLIMBS", "V5 · 11 CLIMBS", "V6 · 13 CLIMBS", "V7 · 14 CLIMBS"];
         return { hud: labels[Math.min(labels.length - 1, Math.floor(cp * labels.length))] };
+      }
+      case "receipts": {
+        const paperLabel = opts.paper === "carbon" ? "CARBON" : "PAPER";
+        const modeLabel = opts.receiptMode === "climb" ? "CLIMB TICKET" : "SESSION RECEIPT";
+        if (cp < 0.88) {
+          return { receipt: `PRINTING ${Math.round((cp / 0.88) * 100)}% · ${paperLabel}` };
+        }
+        return { receipt: `${modeLabel} · ${paperLabel}` };
       }
       case "overall":
         return { stat: `V7 · ${Math.round(lerp(72, 84, cp))}% SEND` };

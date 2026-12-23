@@ -141,6 +141,9 @@
     const hudTxt = container.querySelector("[data-live='hud']");
     if (hudTxt && readouts.hud) hudTxt.textContent = readouts.hud;
 
+    const rcTxt = container.querySelector("[data-live='receipt']");
+    if (rcTxt && readouts.receipt) rcTxt.textContent = readouts.receipt;
+
     const statTxt = container.querySelector("[data-live='stat']");
     if (statTxt && readouts.stat) statTxt.textContent = readouts.stat;
   }
@@ -230,7 +233,7 @@
     const st = clamp(scrollY / Math.max(1, document.body.scrollHeight - innerHeight));
     const worldFit = Engine.syncCanvasSize(worldCanvas);
     if (worldFit) {
-      Engine.renderOutdoorWorld(worldFit.ctx, worldFit.w, worldFit.h, st * 8, nowSec, active, p);
+      Engine.renderOutdoorWorld(worldFit.ctx, worldFit.w, worldFit.h, st * N, nowSec, active, p);
     }
     cards.forEach((c, i) => {
       const sv = c.querySelector(".stack-visual");

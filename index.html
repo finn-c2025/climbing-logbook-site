@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Climbing Logbook – Track sessions. Keep the signal.</title>
-<meta name="description" content="Climbing Logbook is a light, dot-matrix bouldering logbook for iPhone (iOS 26+). Move through an outdoor dot-matrix world to explore logging, projects, style radar, and AI coaching.">
+<meta name="description" content="Climbing Logbook is a light, dot-matrix bouldering logbook for iPhone (iOS 26+). Move through an outdoor dot-matrix world to explore logging, projects, style radar, thermal receipt printing, and AI coaching.">
 <meta name="theme-color" content="#F7FAFB">
 <meta name="color-scheme" content="light">
-<link rel="stylesheet" href="styles.css?v=5">
-<link rel="stylesheet" href="feature.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="feature.css?v=6">
 </head>
 <body>
 <a class="skip" href="#features">Skip to features</a>
@@ -123,7 +123,18 @@
         </div>
       </div>
 
-      <!-- 07 · AI Coach: Exact 7x7 DotMatrixGlyph + DotMatrixScene.energyWave -->
+      <!-- 07 · Receipts: Interactive Thermal Receipt Printer -->
+      <div class="constellation" data-scene="receipts">
+        <div class="float-open">
+          <canvas class="w-receipt-app" data-widget="app-receipt-printer"></canvas>
+        </div>
+        <div class="float-el float-pill">
+          <span class="live-dot" style="background: var(--accent-bright)"></span>
+          <span data-live="receipt">SESSION RECEIPT · PAPER</span>
+        </div>
+      </div>
+
+      <!-- 08 · AI Coach: Exact 7x7 DotMatrixGlyph + DotMatrixScene.energyWave -->
       <div class="constellation" data-scene="coach">
         <div class="float-el float-open">
           <canvas class="w-coach-glyph" data-widget="app-coach-glyph"></canvas>
@@ -137,7 +148,7 @@
         </div>
       </div>
 
-      <!-- 08 · Stats & Widgets: Exact 17x8 GymBusynessChartView + 5x18 ExpandedDotAscentGraph -->
+      <!-- 09 · Stats & Widgets: Exact 17x8 GymBusynessChartView + 5x18 ExpandedDotAscentGraph -->
       <div class="constellation" data-scene="overall">
         <div class="float-el float-pill">
           <span class="live-dot" style="background: var(--send)"></span>
@@ -154,49 +165,55 @@
 
     <ol class="cards">
       <li class="card" data-step="1" data-scene="log">
-        <p class="eyebrow">01 / 08 · Log</p>
+        <p class="eyebrow">01 / 09 · Log</p>
         <h2>Log a climb in seconds.</h2>
         <p>Pick V-Scale or Font, tap Flash, Send or Project, and watch your session trail grow dot by dot without breaking your flow.</p>
         <a class="btn-more" href="log.html">Explore Log <span aria-hidden="true">→</span></a>
       </li>
       <li class="card" data-step="2" data-scene="review">
-        <p class="eyebrow">02 / 08 · Review</p>
+        <p class="eyebrow">02 / 09 · Review</p>
         <h2>Instant session review.</h2>
         <p>Finish a session and land straight on your dot-matrix breakdown: send rate ring, grade pyramid, and quick gym crowd tag.</p>
         <a class="btn-more" href="review.html">Explore Review <span aria-hidden="true">→</span></a>
       </li>
       <li class="card" data-step="3" data-scene="body">
-        <p class="eyebrow">03 / 08 · Body</p>
+        <p class="eyebrow">03 / 09 · Body</p>
         <h2>Body measures.</h2>
         <p>Score Exertion, Fingers and Body out of 10 so tendon fatigue and recovery trends show up before overload hits.</p>
         <a class="btn-more" href="body.html">Explore Body <span aria-hidden="true">→</span></a>
       </li>
       <li class="card" data-step="4" data-scene="projects">
-        <p class="eyebrow">04 / 08 · Projects</p>
+        <p class="eyebrow">04 / 09 · Projects</p>
         <h2>Project Blueprints.</h2>
         <p>Map climbs move by move, mark your high point on every burn, and top out with a dot-matrix celebration.</p>
         <a class="btn-more" href="projects.html">Explore Projects <span aria-hidden="true">→</span></a>
       </li>
       <li class="card" data-step="5" data-scene="style">
-        <p class="eyebrow">05 / 08 · Style <span class="pro-tag">PRO</span></p>
+        <p class="eyebrow">05 / 09 · Style <span class="pro-tag">PRO</span></p>
         <h2>Know your style radar.</h2>
         <p>Your logged wall angles and hold notes shape a living dot-matrix radar inside the Lab so strengths and gaps stand out fast.</p>
         <a class="btn-more" href="style.html">Explore Style <span aria-hidden="true">→</span></a>
       </li>
       <li class="card" data-step="6" data-scene="archive">
-        <p class="eyebrow">06 / 08 · Archive</p>
+        <p class="eyebrow">06 / 09 · Archive</p>
         <h2>Mountain range &amp; history.</h2>
         <p>Every session rises as a natural dot-matrix peak. Scrub the skyline horizontally and dive straight into any climb.</p>
         <a class="btn-more" href="archive.html">Explore Archive <span aria-hidden="true">→</span></a>
       </li>
-      <li class="card" data-step="7" data-scene="coach">
-        <p class="eyebrow">07 / 08 · AI Coach <span class="pro-tag">PRO</span></p>
+      <li class="card" data-step="7" data-scene="receipts">
+        <p class="eyebrow">07 / 09 · Receipts</p>
+        <h2>Print &amp; scan climb receipts.</h2>
+        <p>Print serrated thermal session receipts or climb tickets in Paper or Carbon stock, complete with scannable Code 128 barcodes.</p>
+        <a class="btn-more" href="receipts.html">Explore Receipts <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="card" data-step="8" data-scene="coach">
+        <p class="eyebrow">08 / 09 · AI Coach <span class="pro-tag">PRO</span></p>
         <h2>Session plans on tap.</h2>
         <p>Set a focus like slab footwork or flashing more, generate a structured session plan, and get a post-session debrief.</p>
         <a class="btn-more" href="coach.html">Explore AI Coach <span aria-hidden="true">→</span></a>
       </li>
-      <li class="card" data-step="8" data-scene="overall">
-        <p class="eyebrow">08 / 08 · Stats &amp; Widgets <span class="pro-tag">PRO</span></p>
+      <li class="card" data-step="9" data-scene="overall">
+        <p class="eyebrow">09 / 09 · Stats &amp; Widgets <span class="pro-tag">PRO</span></p>
         <h2>Live gym timings &amp; widgets.</h2>
         <p>Check weekday vs weekend gym busyness, track 30-day form, and keep your session alive on the Dynamic Island and Home Screen.</p>
         <a class="btn-more" href="overall.html">Explore Stats &amp; Widgets <span aria-hidden="true">→</span></a>
@@ -210,8 +227,9 @@
       <button type="button" aria-label="04 Projects"></button>
       <button type="button" aria-label="05 Style"></button>
       <button type="button" aria-label="06 Archive"></button>
-      <button type="button" aria-label="07 AI Coach"></button>
-      <button type="button" aria-label="08 Stats and Widgets"></button>
+      <button type="button" aria-label="07 Receipts"></button>
+      <button type="button" aria-label="08 AI Coach"></button>
+      <button type="button" aria-label="09 Stats and Widgets"></button>
     </div>
 
     <p class="note">Interactive dot-matrix elements built for iOS 26 Liquid Glass.</p>
@@ -223,7 +241,7 @@
   <div class="pro-head">
     <p class="eyebrow">Plans</p>
     <h2>Everything you need to log, free. Upgrade for intelligence.</h2>
-    <p>Core logging, session reviews, project blueprints, mountain archive and Dynamic Island Live Activity are included free — no ads, ever.</p>
+    <p>Core logging, session reviews, project blueprints, mountain archive, thermal receipt printing and Dynamic Island Live Activity are included free — no ads, ever.</p>
   </div>
   <div class="pro-grid">
     <div class="glass-panel">
@@ -235,6 +253,7 @@
         <li>Instant dot-matrix session review &amp; body feel</li>
         <li>Project Blueprints &amp; Move Sequences</li>
         <li>Panoramic Mountain Range Archive</li>
+        <li>Thermal session receipts, climb tickets &amp; friend scanning</li>
         <li>Ultra-compact Dynamic Island Live Activity</li>
       </ul>
     </div>
@@ -272,7 +291,7 @@
   <p>© 2026 Climbing Logbook (Finn Cooper, United Kingdom). Apple, iPhone, iOS and App Store are trademarks of Apple Inc. This site is not affiliated with or endorsed by Apple.</p>
 </footer>
 
-<script src="dotmatrix-scenes.js?v=5"></script>
-<script src="story.js?v=5"></script>
+<script src="dotmatrix-scenes.js?v=6"></script>
+<script src="story.js?v=6"></script>
 </body>
 </html>

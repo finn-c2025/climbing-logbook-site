@@ -11,8 +11,9 @@
     projects: 4,
     style: 5,
     archive: 6,
-    coach: 7,
-    overall: 8
+    receipts: 7,
+    coach: 8,
+    overall: 9
   };
 
   const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -23,7 +24,7 @@
   let autoStart = performance.now();
   let isManualScrub = false;
   let manualP = 0.80;
-  let sceneOpts = { variant: "flash", angle: "overhang", dayMode: "weekday" };
+  let sceneOpts = { variant: "flash", angle: "overhang", dayMode: "weekday", paper: "paper", receiptMode: "session" };
 
   function getControls() {
     return {
@@ -72,6 +73,38 @@
       variantWrap.querySelectorAll("button").forEach((b) => {
         b.onclick = () => {
           sceneOpts.angle = b.dataset.angle;
+          renderVariantButtons();
+        };
+      });
+    } else if (currentSlug === "receipts") {
+      const paperBtns = [
+        { k: "paper", label: "Paper" },
+        { k: "carbon", label: "Carbon" }
+      ]
+        .map(
+          (v) =>
+            `<button type="button" class="fp-pill-btn${sceneOpts.paper === v.k ? " is-active" : ""}" data-paper="${v.k}">${v.label}</button>`
+        )
+        .join("");
+      const modeBtns = [
+        { k: "session", label: "Session" },
+        { k: "climb", label: "Climb Ticket" }
+      ]
+        .map(
+          (v) =>
+            `<button type="button" class="fp-pill-btn${sceneOpts.receiptMode === v.k ? " is-active" : ""}" data-rmode="${v.k}">${v.label}</button>`
+        )
+        .join("");
+      variantWrap.innerHTML = paperBtns + modeBtns;
+      variantWrap.querySelectorAll("button[data-paper]").forEach((b) => {
+        b.onclick = () => {
+          sceneOpts.paper = b.dataset.paper;
+          renderVariantButtons();
+        };
+      });
+      variantWrap.querySelectorAll("button[data-rmode]").forEach((b) => {
+        b.onclick = () => {
+          sceneOpts.receiptMode = b.dataset.rmode;
           renderVariantButtons();
         };
       });
@@ -161,6 +194,9 @@
 
       const hudTxt = cluster.querySelector("[data-live='hud']");
       if (hudTxt && readouts.hud) hudTxt.textContent = readouts.hud;
+
+      const rcTxt = cluster.querySelector("[data-live='receipt']");
+      if (rcTxt && readouts.receipt) rcTxt.textContent = readouts.receipt;
 
       const statTxt = cluster.querySelector("[data-live='stat']");
       if (statTxt && readouts.stat) statTxt.textContent = readouts.stat;
